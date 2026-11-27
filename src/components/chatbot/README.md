@@ -262,6 +262,10 @@ pnpm add ai @ai-sdk/groq @formatjs/intl-localematcher negotiator
 - ✅ Updated to non-streaming responses
 - ✅ Added custom robot avatar
 
+## 🔁 Reuse notes
+
+- 2026-11-27: The robot icon and ghost launcher style were reused by the SEEK homepage chatbot launcher (`/Users/abdout/seek/src/components/chatbot/chatbot.tsx`), copying the source asset from `marketing/public/robot.png` to `seek/public/robot.png`. No credentials or env setup were transplanted.
+
 ## 🤝 Contributing
 
 Feel free to customize this component for your needs. The modular structure makes it easy to modify individual parts without affecting the whole system.

@@ -65,3 +65,6 @@ For projects migrating from other chat solutions:
 
 ## Support
 For issues or questions, please refer to the README.md or create an issue in the repository.
+
+## Reuse log
+- 2026-11-27: SEEK's homepage chatbot launcher reused the robot icon and ghost launcher style. Source asset: `marketing/public/robot.png` (copied to `seek/public/robot.png`). No credentials or env setup were transplanted.
