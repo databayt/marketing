@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import SiteHeader from "@/components/template/site-header/content";
+import { HomeHeader } from "@/components/template/site-header/home-header";
 import SiteFooter from "@/components/template/site-footer/content";
 import ReadyToBuildSection from "@/components/marketing/ready-to-build";
 import { ChatbotContent } from "@/components/chatbot";
@@ -31,7 +32,7 @@ export default function SiteLayout({
 
   return (
     <div data-slot="site-layout" className="min-h-screen flex flex-col">
-      <SiteHeader onChatClick={handleChatClick} hideUntilScroll={isHome} />
+      {isHome ? <HomeHeader /> : <SiteHeader onChatClick={handleChatClick} />}
       <main 
         data-slot="main-content"
         role="main"
