@@ -1,8 +1,9 @@
 // Per-student pricing and the schools already on Balqalam. Mirrors kun decision
-// D-20261117-pricing-proportional-sar (supersedes D-20261108): 24 SAR per student a
-// year, every student, all-in, no VAT line (6,000 SAR at 250 students). 50% when billing
-// starts (the end of the free period, or signing if there is none), then
-// 4 x 12.5% spread evenly between that date and the end of the school year.
+// D-20261129-pricing-minimum-quarters (amends D-20261117): 24 SAR per student a year,
+// all-in, no VAT line, with a 6,000 SAR minimum a year that covers the first 250
+// students; each student above 250 adds 24 SAR. Paid in 4 equal instalments of 25%:
+// the first when billing starts (the end of the free period, or signing if there is
+// none), the other three spread evenly up to the end of the school year.
 
 export interface Tier {
   upTo: number; // students up to here (inclusive) cost `rate` each
@@ -14,9 +15,10 @@ export interface Tier {
 export const SAR_PER_STUDENT_YEAR = 24;
 export const TIERS: readonly Tier[] = [{ upTo: Infinity, rate: SAR_PER_STUDENT_YEAR }];
 export const OWN_CONTRACT_OVER = 1000; // above this a school gets its own contract (customSAR may override)
-export const FIRST_SHARE = 0.5;
-export const INSTALMENT_SHARE = 0.125;
+export const MIN_STUDENTS = 250; // the minimum charge covers this many students
+export const MIN_ANNUAL_SAR = MIN_STUDENTS * SAR_PER_STUDENT_YEAR; // 6,000 SAR a year
 export const INSTALMENTS = 4;
+export const INSTALMENT_SHARE = 1 / INSTALMENTS; // 25% each
 
 // Live-class fair use, hours a month, by school size.
 export const LIVE_HOURS = [
@@ -39,6 +41,7 @@ export interface Deal {
   payIn: PayIn;
   customSAR?: number; // the agreed annual amount when the school is over 1,000 students
   bankAccount: string; // the account payments go to (bank IBAN, or Bankak)
+  licence?: string; // the school's licence / commercial register number, if given
 }
 
 const YEAR_END = "2027-06-30";
@@ -100,34 +103,28 @@ export const isCustom = (deal: Deal) => deal.students > OWN_CONTRACT_OVER;
 
 export function annualSAR(deal: Deal): number {
   if (isCustom(deal) && deal.customSAR) return round2(deal.customSAR);
-  let total = 0;
-  let from = 0;
-  for (const { upTo, rate } of TIERS) {
-    total += Math.max(0, Math.min(deal.students, upTo) - from) * rate;
-    from = upTo;
-  }
-  return round2(total);
+  return round2(Math.max(MIN_ANNUAL_SAR, deal.students * SAR_PER_STUDENT_YEAR));
 }
+
+// Under 250 students the school pays the minimum.
+export const atMinimum = (deal: Deal) => !isCustom(deal) && deal.students <= MIN_STUDENTS;
 
 const DAY = 86_400_000;
 const dayMs = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
 const addDays = (iso: string, days: number) => new Date(dayMs(iso) + days * DAY).toISOString().slice(0, 10);
 
-// Billing starts when the free period ends; four instalments then fall evenly
-// across the days up to the end of the school year, the last one on yearEnd.
+// Billing starts when the free period ends: the first quarter is due that day, the
+// other three fall evenly across the days up to the end of the school year.
 export function schedule(deal: Deal): Payment[] {
   const first = addMonths(deal.start, deal.freeMonths);
   const span = Math.max(0, Math.round((dayMs(deal.yearEnd) - dayMs(first)) / DAY));
-  const total = annualSAR(deal);
-  return [
-    { n: 1, date: first, share: FIRST_SHARE, amount: round2(total * FIRST_SHARE) },
-    ...Array.from({ length: INSTALMENTS }, (_, i) => ({
-      n: i + 2,
-      date: addDays(first, Math.floor((span * (i + 1)) / INSTALMENTS)),
-      share: INSTALMENT_SHARE,
-      amount: round2(total * INSTALMENT_SHARE),
-    })),
-  ];
+  const amount = round2(annualSAR(deal) * INSTALMENT_SHARE);
+  return Array.from({ length: INSTALMENTS }, (_, i) => ({
+    n: i + 1,
+    date: addDays(first, Math.floor((span * i) / (INSTALMENTS - 1))),
+    share: INSTALMENT_SHARE,
+    amount,
+  }));
 }
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
