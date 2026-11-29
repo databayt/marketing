@@ -29,8 +29,10 @@ const Product = ({
   const isCodebase = logo.toLowerCase().includes('codebase') || logo.includes('مكتبة')
   const isBalqalam = logo.toLowerCase().includes('balqalam') || logo.includes('بالقلم')
   const isSijillee = logo.toLowerCase().includes('sijillee') || logo.includes('سجلي')
+  const isSeek = logo.toLowerCase().includes('seek') || logo.includes('سيك')
 
-  const iconSize = isBalqalam ? 'h-32' : isSijillee ? 'h-48' : 'h-40'
+  // The seek mark is two dots with no wordmark, so it sits smaller than the rest
+  const iconSize = isBalqalam ? 'h-32' : isSijillee ? 'h-48' : isSeek ? 'h-14' : 'h-40'
 
   // Determine URL based on the product
   const getProductUrl = () => {
@@ -41,7 +43,7 @@ const Product = ({
   }
 
   const handleClick = () => {
-    window.open(href || getProductUrl(), '_blank')
+    window.open(href || getProductUrl(), '_blank', 'noopener,noreferrer')
   }
 
   return (

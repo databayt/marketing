@@ -75,6 +75,7 @@ export default function SiteContent({ dictionary, params }: SiteContentProps) {
                   secondaryCtaText: t.marketing.content.codebase.secondaryCtaText,
                   logoSrc: "/site/codebase-logo.svg",
                   imageAlt: "Codebase logo",
+                  href: "https://cb.databayt.org",
                 },
                 {
                   logo: t.marketing.content.acme.logo,
@@ -86,6 +87,17 @@ export default function SiteContent({ dictionary, params }: SiteContentProps) {
                   logoSrc: "/site/balqalam-logo.png",
                   imageAlt: "balqalam logo",
                   href: "https://balqalam.com",
+                },
+                {
+                  logo: t.marketing.content.seek.logo,
+                  category: t.marketing.content.seek.category,
+                  title: t.marketing.content.seek.title,
+                  description: t.marketing.content.seek.description,
+                  ctaText: t.marketing.content.seek.ctaText,
+                  secondaryCtaText: t.marketing.content.seek.secondaryCtaText,
+                  logoSrc: "/site/seek-logo.svg",
+                  imageAlt: "Seek logo",
+                  href: "https://seek.databayt.org",
                 },
                 {
                   logo: t.marketing.content.sijillee.logo,

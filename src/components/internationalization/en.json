@@ -523,6 +523,21 @@
         "title": "Thmanyah",
         "description": "Arabic type foundry site with a live glyph tester and display faces",
         "category": "Clone"
+      },
+      "farm": {
+        "title": "Digital Farm",
+        "description": "A living plan for a lakeside farm compound in Rwanda, with film and 3D walkthroughs",
+        "category": "Company"
+      },
+      "space": {
+        "title": "Space",
+        "description": "Coworking hub for entrepreneurs in Port Sudan: membership, services, events and programs",
+        "category": "Company"
+      },
+      "law": {
+        "title": "Law",
+        "description": "Arabic-first law firm site with consultation requests, practice areas and WhatsApp contact",
+        "category": "Company"
       }
     },
     "featureCards": {
@@ -587,6 +602,14 @@
         "category": "Finance",
         "title": "Accounting System",
         "description": "Sudan-oriented accounting for business — invoices, inventory, debts, and reports.",
+        "ctaText": "Live Preview",
+        "secondaryCtaText": "Learn more"
+      },
+      "seek": {
+        "logo": "SEEK",
+        "category": "Recruitment",
+        "title": "Recruitment Platform",
+        "description": "Saudi hiring platform: candidates find jobs, employers post roles and reach talent.",
         "ctaText": "Live Preview",
         "secondaryCtaText": "Learn more"
       }

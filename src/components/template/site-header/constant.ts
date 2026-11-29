@@ -3,12 +3,13 @@ import { SiteConfig } from "./type"
 export const siteConfig: SiteConfig = {
   name: "Databayt",
   description:
-    "An open source application built using the new router, server components and everything new in Next.js 13.",
-  url: "https://tm.databayt.org",
-  ogImage: "https://tx.shadcn.com/og.jpg",
+    "Databayt builds open source products: school management, rentals, recruitment and more.",
+  url: "https://databayt.org",
+  ogImage: "https://databayt.org/logo.png",
   links: {
-    twitter: "https://twitter.com/shadcn",
-    github: "https://github.com/shadcn/taxonomy",
+    twitter: "https://x.com/databayt",
+    // The Open Source section lists hogwarts contributors, so it links to the same repo
+    github: "https://github.com/databayt/hogwarts",
   },
 }
 

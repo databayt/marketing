@@ -19,6 +19,39 @@ export const getProjects = (locale: Locale = 'en'): ProjectItem[] => {
   
   return [
     {
+      title: t.marketing.projects.farm.title,
+      description: t.marketing.projects.farm.description,
+      link: "https://farm.databayt.org",
+      image: "site:/marketing/site/farm.jpg",
+      imageDark: "site:/marketing/site/farm.jpg",
+      imageLight: "site:/marketing/site/farm.jpg",
+      date: "2026",
+      author: t.marketing.projects.farm.category,
+      category: "company"
+    },
+    {
+      title: t.marketing.projects.space.title,
+      description: t.marketing.projects.space.description,
+      link: "https://space.databayt.org",
+      image: "site:/marketing/site/space.jpg",
+      imageDark: "site:/marketing/site/space.jpg",
+      imageLight: "site:/marketing/site/space.jpg",
+      date: "2026",
+      author: t.marketing.projects.space.category,
+      category: "company"
+    },
+    {
+      title: t.marketing.projects.law.title,
+      description: t.marketing.projects.law.description,
+      link: "https://law.databayt.org",
+      image: "site:/marketing/site/law.jpg",
+      imageDark: "site:/marketing/site/law.jpg",
+      imageLight: "site:/marketing/site/law.jpg",
+      date: "2026",
+      author: t.marketing.projects.law.category,
+      category: "company"
+    },
+    {
       title: t.marketing.projects.mkan.title,
       description: t.marketing.projects.mkan.description,
       link: "https://mkan.sd",
@@ -155,7 +188,7 @@ export const getProjects = (locale: Locale = 'en'): ProjectItem[] => {
     {
       title: t.marketing.projects.abdout.title,
       description: t.marketing.projects.abdout.description,
-      link: "https://abdoutgroup.com",
+      link: "https://mazin.osmanabdout.workers.dev",
       image: "/marketing/site/abdout_II8z_ANxr.png",
       imageDark: "/marketing/site/abdout_II8z_ANxr.png",
       imageLight: "/marketing/site/abdout_II8z_ANxr.png",
@@ -184,17 +217,6 @@ export const getProjects = (locale: Locale = 'en'): ProjectItem[] => {
       imageLight: "/marketing/site/zenda.png",
       date: "2024",
       author: t.marketing.projects.zenda.category,
-      category: "clone"
-    },
-    {
-      title: t.marketing.projects.apple.title,
-      description: t.marketing.projects.apple.description,
-      link: "https://apple.databayt.org",
-      image: "/marketing/site/apple.png",
-      imageDark: "/marketing/site/apple.png",
-      imageLight: "/marketing/site/apple.png",
-      date: "2024",
-      author: t.marketing.projects.apple.category,
       category: "clone"
     },
     {
