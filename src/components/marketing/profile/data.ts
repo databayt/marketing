@@ -13,7 +13,7 @@ export type WorkItem = {
 export type Profile = {
   footer: string;
   page: string;
-  cover: { label: string; year: string; tagline: string; highlight: string; url: string };
+  cover: { label: string; year: string; tagline: string; lead: string; highlight: string; url: string };
   about: {
     eyebrow: string;
     title: string;
@@ -66,8 +66,9 @@ export const profile: { en: Profile; ar: Profile } = {
     cover: {
       label: "Company profile",
       year: "2026",
-      tagline: "Automate the boring",
-      highlight: "elevate the wonders",
+      tagline: "Automate",
+      lead: "the",
+      highlight: "boring",
       url: "databayt.org",
     },
     about: {
@@ -243,8 +244,9 @@ export const profile: { en: Profile; ar: Profile } = {
     cover: {
       label: "الملف التعريفي للشركة",
       year: "2026",
-      tagline: "أتمت الممل",
-      highlight: "ارتق بالمذهل",
+      tagline: "أتمت",
+      lead: "",
+      highlight: "الممل",
       url: "databayt.org",
     },
     about: {

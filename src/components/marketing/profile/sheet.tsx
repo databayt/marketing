@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { GeistSans } from "geist/font/sans";
+import type { CSSProperties } from "react";
+import { bricolage, figtree, plexArabic } from "./fonts";
 import { cn } from "@/lib/utils";
 import { Hexagon } from "@/components/marketing/card/card-face";
 import { CONTACT, type Profile } from "./data";
@@ -19,9 +20,10 @@ const MINT_SOFT = "#afe3b6";
 const sheet =
   "relative h-[297mm] w-[210mm] shrink-0 overflow-hidden bg-white text-black [print-color-adjust:exact] [-webkit-print-color-adjust:exact]";
 
-function fontFor(dir: Dir) {
-  return dir === "rtl" ? "var(--font-rubik), sans-serif" : GeistSans.style.fontFamily;
-}
+// Body in Figtree / Plex Arabic; headings and big words in Bricolage (Plex in Arabic).
+const BODY = { ltr: figtree.style.fontFamily, rtl: plexArabic.style.fontFamily };
+const DISPLAY_FONT = { ltr: bricolage.style.fontFamily, rtl: plexArabic.style.fontFamily };
+const DISPLAY = "[font-family:var(--pf-display)]";
 
 function Frame({
   dir,
@@ -41,8 +43,10 @@ function Frame({
       dir={dir}
       lang={dir === "rtl" ? "ar" : "en"}
       data-profile-sheet
-      style={{ fontFamily: fontFor(dir), backgroundColor: bg }}
-      className={cn(sheet, dark && "text-white", className)}
+      style={
+        { fontFamily: BODY[dir], backgroundColor: bg, "--pf-display": DISPLAY_FONT[dir] } as CSSProperties
+      }
+      className={cn(sheet, "[&_h2]:[font-family:var(--pf-display)]", dark && "text-white", className)}
     >
       {children}
     </section>
@@ -87,7 +91,7 @@ function Interior({
             <span
               className="text-[8.5pt] font-bold tracking-[-0.03em] text-black"
               dir="ltr"
-              style={{ fontFamily: GeistSans.style.fontFamily }}
+              style={{ fontFamily: bricolage.style.fontFamily }}
             >
               Databayt
             </span>
@@ -104,47 +108,39 @@ function Interior({
   );
 }
 
-/* 1 · Cover = HeroBlock: green page, small label, display headline on the highlight bar, one black pill */
+/* 1 · Cover = HeroBlock: green page, small label, a two-line display headline with its last
+   word on the highlight bar, one black pill — all on the start edge. */
 export function CoverSheet({ data, dir, className }: SheetProps) {
   const rtl = dir === "rtl";
   const c = data.cover;
-  const display = cn("text-[44pt] font-bold leading-[1.22]", !rtl && "tracking-[-0.04em]");
+  const display = cn(DISPLAY, "text-[60pt] font-bold leading-[1.15]", !rtl && "tracking-[-0.03em]");
   return (
     <Frame dir={dir} className={className} bg={GREEN}>
-      <div className="absolute inset-x-[20mm] top-[20mm] flex items-center justify-between">
-        <span className="flex items-center gap-[2.5mm]" dir="ltr">
-          <Hexagon className="size-[11mm] text-black" />
-          <span
-            className="text-[15pt] font-bold leading-none tracking-[-0.04em]"
-            style={{ fontFamily: GeistSans.style.fontFamily }}
-          >
-            Databayt
-          </span>
-        </span>
-      </div>
-
-      <div className="absolute inset-x-[20mm] top-[100mm] flex flex-col items-center gap-[12mm] text-center">
+      <div className="absolute inset-x-[20mm] top-[100mm] flex flex-col items-start gap-[8mm] text-start">
         <span className={cn("text-[12pt] font-medium leading-none", !rtl && "uppercase tracking-[0.2em]")}>
           {c.label} {c.year}
         </span>
-        <div className="flex flex-col items-center">
+        <div className="flex flex-col items-start">
           <span className={display}>{c.tagline}</span>
-          <span className="relative inline-flex">
-            <span
-              aria-hidden
-              className="absolute inset-x-[-2mm] bottom-[2.6mm] top-[4mm] rounded-[1.2mm]"
-              style={{ backgroundColor: MINT }}
-            />
-            <span className={cn("relative", display)}>{c.highlight}</span>
+          <span className={display}>
+            {c.lead && <>{c.lead} </>}
+            <span className="relative inline-flex">
+              <span
+                aria-hidden
+                className="absolute inset-x-[-2mm] bottom-[3.5mm] top-[5.5mm] rounded-[1.2mm]"
+                style={{ backgroundColor: MINT }}
+              />
+              <span className="relative">{c.highlight}</span>
+            </span>
           </span>
         </div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-[22mm] flex justify-center">
+      <div className="absolute inset-x-[20mm] bottom-[22mm] flex justify-start">
         <span
           className="flex h-[12mm] items-center rounded-full bg-black px-[12mm] text-[11pt] font-medium leading-none text-white"
           dir="ltr"
-          style={{ fontFamily: GeistSans.style.fontFamily }}
+          style={{ fontFamily: figtree.style.fontFamily }}
         >
           {c.url}
         </span>
@@ -213,7 +209,7 @@ export function ServicesSheet({ data, dir, className }: SheetProps) {
       className={cn("flex flex-col justify-between rounded-[7mm] p-[7mm]", big ? "h-[62mm]" : "h-[58mm]")}
       style={{ backgroundColor: active ? GREEN : MINT_SOFT }}
     >
-      <span className={cn("font-bold leading-none", big ? "text-[34pt]" : "text-[26pt]", !rtl && "tracking-[-0.04em]")}>
+      <span className={cn(DISPLAY, "font-bold leading-none", big ? "text-[34pt]" : "text-[26pt]", !rtl && "tracking-[-0.04em]")}>
         {it.word}
       </span>
       <div className="flex flex-col gap-[1.5mm]">
@@ -255,7 +251,7 @@ export function WorkSheet({ data, dir, className }: SheetProps) {
               <span className="text-[7.5pt] font-semibold leading-none" style={{ color: GREEN_TEXT }}>
                 {it.sector}
               </span>
-              <span className={cn("text-[22pt] font-bold leading-[1.05]", !rtl && "tracking-[-0.04em]")}>{it.name}</span>
+              <span className={cn(DISPLAY, "text-[22pt] font-bold leading-[1.05]", !rtl && "tracking-[-0.04em]")}>{it.name}</span>
               <span className="text-[8.5pt] font-light leading-[1.5]">{it.line}</span>
               <bdi className="text-[8pt] font-medium leading-none">{it.url}</bdi>
             </div>
@@ -274,7 +270,7 @@ export function WorkSheet({ data, dir, className }: SheetProps) {
                 />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-[30pt] font-bold leading-none">{Array.from(it.name)[0]}</span>
+                  <span className={cn(DISPLAY, "text-[30pt] font-bold leading-none")}>{Array.from(it.name)[0]}</span>
                 </div>
               )}
             </div>
@@ -303,7 +299,7 @@ export function HowSheet({ data, dir, className }: SheetProps) {
           <div key={s.label} className="flex flex-col gap-[2mm]">
             <span
               className="text-[30pt] font-bold leading-none tracking-[-0.04em]"
-              style={{ color: MINT, fontFamily: GeistSans.style.fontFamily }}
+              style={{ color: MINT, fontFamily: bricolage.style.fontFamily }}
               dir="ltr"
             >
               {s.n}
@@ -319,7 +315,7 @@ export function HowSheet({ data, dir, className }: SheetProps) {
           <li key={s.title} className="flex items-center gap-[5mm] border-b border-white/15 py-[3mm]">
             <span
               className="flex size-[8mm] shrink-0 items-center justify-center rounded-full text-[10pt] font-bold text-black"
-              style={{ backgroundColor: MINT, fontFamily: GeistSans.style.fontFamily }}
+              style={{ backgroundColor: MINT, fontFamily: bricolage.style.fontFamily }}
               dir="ltr"
             >
               {i + 1}
@@ -346,7 +342,7 @@ export function HowSheet({ data, dir, className }: SheetProps) {
           <span
             key={s}
             className="rounded-full border border-white/30 px-[3.5mm] py-[1.6mm] text-[8.5pt] font-medium leading-none"
-            style={{ fontFamily: GeistSans.style.fontFamily }}
+            style={{ fontFamily: bricolage.style.fontFamily }}
           >
             {s}
           </span>
@@ -374,7 +370,7 @@ export function TeamSheet({ data, dir, className }: SheetProps) {
       </div>
 
       <div className="flex flex-col gap-[1.5mm] border-t border-black pt-[4mm]">
-        <div className={cn("text-[20pt] font-bold leading-[1.2]", !rtl && "tracking-[-0.03em]")}>{t.founder.name}</div>
+        <div className={cn(DISPLAY, "text-[20pt] font-bold leading-[1.2]", !rtl && "tracking-[-0.03em]")}>{t.founder.name}</div>
         <div className="text-[9pt] font-semibold" style={{ color: GREEN_TEXT }}>
           {t.founder.role}
         </div>
@@ -392,7 +388,7 @@ export function TeamSheet({ data, dir, className }: SheetProps) {
       </div>
 
       <div className="mt-auto rounded-[9mm] p-[8mm]" style={{ backgroundColor: MINT }}>
-        <div className={cn("mb-[4mm] text-[20pt] font-bold leading-[1.2]", !rtl && "tracking-[-0.03em]")}>
+        <div className={cn(DISPLAY, "mb-[4mm] text-[20pt] font-bold leading-[1.2]", !rtl && "tracking-[-0.03em]")}>
           {t.contactTitle}
         </div>
         <div className="flex items-stretch justify-between gap-[8mm]">
