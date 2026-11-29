@@ -368,10 +368,8 @@ export function TeamSheet({ data, dir, className }: SheetProps) {
             </div>
           </dl>
           <div className="flex w-[36mm] shrink-0 flex-col items-center justify-center gap-[2mm]">
-            <div className="rounded-[4mm] bg-white p-[2mm]">
-              {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, must print crisp */}
-              <img src="/databayt-qr.svg" alt="QR" loading="eager" decoding="sync" className="size-[32mm]" />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, must print crisp */}
+            <img src="/profile/qr.svg" alt="QR" loading="eager" decoding="sync" className="size-[34mm]" />
             <span className="text-center text-[7.5pt] font-light leading-[1.4]">{t.scan}</span>
           </div>
         </div>
