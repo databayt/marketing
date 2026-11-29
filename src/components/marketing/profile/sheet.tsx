@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { bricolage, figtree, plexArabic } from "./fonts";
 import { cn } from "@/lib/utils";
 import { Hexagon } from "@/components/marketing/card/card-face";
-import { CONTACT, type Profile } from "./data";
+import { CONTACT, TEAM_PHOTOS, type Profile } from "./data";
 
 export type Dir = "ltr" | "rtl";
 type SheetProps = { data: Profile; dir: Dir; className?: string };
@@ -336,23 +336,15 @@ export function TeamSheet({ data, dir, className }: SheetProps) {
       <div className="mb-[7mm] flex flex-col gap-[3mm]">
         <Eyebrow rtl={rtl}>{t.eyebrow}</Eyebrow>
         <h2 className={cn("m-0 text-[22pt] font-bold leading-[1.2]", !rtl && "tracking-[-0.03em]")}>{t.title}</h2>
+        <p className="m-0 max-w-[150mm] text-[10.5pt] font-light leading-[1.7]">{t.intro}</p>
       </div>
 
-      <div className="flex flex-col gap-[1.5mm] border-t border-black pt-[4mm]">
-        <div className={cn(DISPLAY, "text-[20pt] font-bold leading-[1.2]", !rtl && "tracking-[-0.03em]")}>{t.founder.name}</div>
-        <div className="text-[9pt] font-semibold" style={{ color: GREEN_TEXT }}>
-          {t.founder.role}
-        </div>
-        <div className="max-w-[150mm] text-[10pt] font-light leading-[1.7]">{t.founder.bio}</div>
-      </div>
-
-      <div className="mb-[3mm] mt-[7mm] text-[11pt] font-semibold">{t.teamTitle}</div>
-      <div className="grid grid-cols-3 gap-[4mm]">
-        {t.roles.map((r) => (
-          <div key={r.title} className="rounded-[5mm] p-[4.5mm]" style={{ backgroundColor: MINT_SOFT }}>
-            <div className="mb-[1.5mm] text-[9.5pt] font-semibold leading-[1.4]">{r.title}</div>
-            <div className="text-[8.5pt] font-light leading-[1.55]">{r.body}</div>
-          </div>
+      <div className="grid grid-cols-4 justify-items-center gap-x-[6mm] gap-y-[7mm] border-t border-black pt-[9mm]">
+        {TEAM_PHOTOS.map((src) => (
+          <span key={src} className="block size-[34mm] overflow-hidden rounded-full bg-neutral-100">
+            {/* eslint-disable-next-line @next/next/no-img-element -- eager so the PDF never captures a blank portrait */}
+            <img src={src} alt="" loading="eager" decoding="sync" className="size-full object-cover" />
+          </span>
         ))}
       </div>
 

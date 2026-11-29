@@ -37,9 +37,7 @@ export type Profile = {
   team: {
     eyebrow: string;
     title: string;
-    founder: { name: string; role: string; bio: string };
-    teamTitle: string;
-    roles: { title: string; body: string }[];
+    intro: string;
     contactTitle: string;
     labels: { email: string; sales: string; phone: string; address: string; web: string };
     address: string;
@@ -190,18 +188,8 @@ export const profile: { en: Profile; ar: Profile } = {
     },
     team: {
       eyebrow: "Team and contact",
-      title: "A small team that stays close",
-      founder: {
-        name: "Osman Abdout",
-        role: "Founder and Director",
-        bio: "Electrical engineer with ten years of experience, and a software engineer. He designs the architecture and leads every build.",
-      },
-      teamTitle: "The team",
-      roles: [
-        { title: "QA and sales", body: "Testing, client onboarding and proposals." },
-        { title: "Research and development", body: "New features, tooling and automation." },
-        { title: "Operations", body: "Hosting, support and day-to-day delivery." },
-      ],
+      title: "The team",
+      intro: "A team of creatives in technology, business management, design and writing.",
       contactTitle: "Contact",
       labels: {
         email: "Email",
@@ -350,18 +338,8 @@ export const profile: { en: Profile; ar: Profile } = {
     },
     team: {
       eyebrow: "الفريق والتواصل",
-      title: "فريق صغير قريب منك",
-      founder: {
-        name: "عثمان عبدو",
-        role: "المؤسس والمدير",
-        bio: "مهندس كهرباء بخبرة عشر سنوات، ومهندس برمجيات. يضع البنية التقنية ويقود كل مشروع.",
-      },
-      teamTitle: "الفريق",
-      roles: [
-        { title: "ضمان الجودة والمبيعات", body: "الاختبار واستقبال العملاء وإعداد العروض." },
-        { title: "البحث والتطوير", body: "الميزات الجديدة والأدوات والأتمتة." },
-        { title: "العمليات", body: "الاستضافة والدعم والتنفيذ اليومي." },
-      ],
+      title: "الفريق",
+      intro: "فريق من المبدعين في التقنية وإدارة الأعمال والتصميم والكتابة.",
       contactTitle: "تواصل معنا",
       labels: {
         email: "البريد الإلكتروني",
@@ -375,3 +353,6 @@ export const profile: { en: Profile; ar: Profile } = {
     },
   },
 };
+
+// The team portraits (Figma: Hogwarts › A4 - 4), square crops shown as circles.
+export const TEAM_PHOTOS = Array.from({ length: 8 }, (_, i) => `/profile/team/${i + 1}.jpg`);
