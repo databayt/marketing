@@ -525,13 +525,18 @@
         "category": "Clone"
       },
       "farm": {
-        "title": "Digital Farm",
+        "title": "Farm",
         "description": "A living plan for a lakeside farm compound in Rwanda, with film and 3D walkthroughs",
         "category": "Company"
       },
       "space": {
         "title": "Space",
         "description": "Coworking hub for entrepreneurs in Port Sudan: membership, services, events and programs",
+        "category": "Company"
+      },
+      "seek": {
+        "title": "Seek",
+        "description": "Saudi recruitment platform: job search, candidate profiles and employer hiring",
         "category": "Company"
       },
       "law": {

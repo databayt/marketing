@@ -33,11 +33,22 @@ export const getProjects = (locale: Locale = 'en'): ProjectItem[] => {
       title: t.marketing.projects.space.title,
       description: t.marketing.projects.space.description,
       link: "https://space.databayt.org",
-      image: "site:/marketing/site/space.jpg",
-      imageDark: "site:/marketing/site/space.jpg",
-      imageLight: "site:/marketing/site/space.jpg",
+      image: "site:/marketing/site/space.png",
+      imageDark: "site:/marketing/site/space.png",
+      imageLight: "site:/marketing/site/space.png",
       date: "2026",
       author: t.marketing.projects.space.category,
+      category: "company"
+    },
+    {
+      title: t.marketing.projects.seek.title,
+      description: t.marketing.projects.seek.description,
+      link: "https://seek.databayt.org",
+      image: "site:/marketing/site/seek.png",
+      imageDark: "site:/marketing/site/seek.png",
+      imageLight: "site:/marketing/site/seek.png",
+      date: "2026",
+      author: t.marketing.projects.seek.category,
       category: "company"
     },
     {
