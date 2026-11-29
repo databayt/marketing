@@ -18,8 +18,8 @@ export type Profile = {
     eyebrow: string;
     title: string;
     paragraphs: string[];
-    factsTitle: string;
-    facts: { k: string; v: string; ltr?: boolean }[];
+    modelsTitle: string;
+    models: { title: string; body: string }[];
   };
   services: {
     eyebrow: string;
@@ -73,60 +73,29 @@ export const profile: { en: Profile; ar: Profile } = {
     },
     about: {
       eyebrow: "Who we are",
-      title: "Software that runs the business, in Arabic and English.",
+      title: "We sell time: the hours repetitive work takes from you.",
       paragraphs: [
-        "Databayt builds and runs business-automation software. We design the platforms organisations use every day, from school management to rentals, retail and recruitment, and we work in Arabic and English from the first screen.",
-        "We are based in Kigali and serve clients in Rwanda, East Africa, Sudan and the Gulf. Our code is open source under the SSPL licence, so clients can see exactly what they are running.",
-        "Databayt is a newly registered company. The products shown in this profile were built by the founder and the team, and they are live today.",
+        "Databayt is an open-source, Arabic-first software company. We build the products that run real operations: schools, clinics, shops and homes. Hogwarts for schools, Mkan for homes, Souq for shops, Shifa for clinics.",
+        "Everything grows from one codebase, a living library of components, templates and blocks. What we build for one client becomes a stronger foundation for the next, so each project starts further ahead.",
+        "Every line of code is open, so you can see exactly what runs your business. We remove the repetitive work so your people get their hours back.",
       ],
-      factsTitle: "Company facts",
-      facts: [
-        { k: "Legal name", v: "DATABAYT LTD", ltr: true },
-        { k: "Registered in Rwanda", v: "8 November 2026" },
-        { k: "TIN / company code", v: "157332933", ltr: true },
-        {
-          k: "Registered office",
-          v: "KG 29, Akintwari, Kibagabaga, Kimironko, Gasabo, Kigali, Rwanda",
-        },
-        { k: "Managing Director", v: "Osman Mohamedelamin Osman Ali" },
-        {
-          k: "Registered activities (ISIC)",
-          v: "6201 Computer programming · 6202 Computer consultancy · 6311 Data processing and hosting · 8549 Computer training",
-        },
-        { k: "Website", v: "databayt.org", ltr: true },
-        { k: "Email", v: "hi@databayt.org", ltr: true },
+      modelsTitle: "Business model",
+      models: [
+        { title: "Per project", body: "Custom builds for clients who need a specific operation automated, delivered on our shared foundation so they ship fast and stay maintainable." },
+        { title: "Partners", body: "Teams outsource product development to us and get specialised talent for focused work, without building an engineering department of their own." },
+        { title: "Codebase", body: "Reusable atoms, blocks and templates do most of the work. Contributors who extend the foundation earn a share of the value it creates." },
+        { title: "SaaS", body: "Ready-to-deploy products (Hogwarts, Mkan, Souq, Shifa) for organisations with the same needs, funded by the customers who use them." },
       ],
     },
     services: {
       eyebrow: "Services",
       title: "What we do for you",
-      intro: "Five services, one team. We build the system, run it, and teach your people to use it.",
+      intro: "Four services, one team. We design it, build it, automate it and make it smart.",
       items: [
-        {
-          word: "Platforms",
-          title: "Custom web platforms and SaaS",
-          body: "Multi-user platforms with roles, permissions and reporting, built around how your organisation actually works.",
-        },
-        {
-          word: "Automation",
-          title: "Business automation and AI assistants",
-          body: "We remove repeated manual work and add assistants that answer questions and handle routine requests.",
-        },
-        {
-          word: "Hosting",
-          title: "Hosting and operations",
-          body: "We host, monitor, back up and update what we build, so the system stays available. (ISIC 6311)",
-        },
-        {
-          word: "Training",
-          title: "Training for the people who use the system",
-          body: "Hands-on sessions and written guides for every role, so the system is used well from the first day. (ISIC 8549)",
-        },
-        {
-          word: "Design",
-          title: "Design and branding",
-          body: "Interfaces, identity and print material that look consistent across web, mobile and paper.",
-        },
+        { word: "Web", title: "Web design and development", body: "Websites and web platforms that look sharp and load fast, in Arabic and English, with roles, dashboards and reporting built around how you work." },
+        { word: "Mobile", title: "Mobile apps", body: "iOS and Android apps that work alongside your web platform, with notifications, offline use and your own brand in the stores." },
+        { word: "Automation", title: "Business automation", body: "We find the repeated manual work (forms, approvals, reports, follow-ups) and turn it into systems that run themselves." },
+        { word: "AI", title: "AI assistants and agents", body: "Assistants that answer your customers and staff, read documents and handle routine requests, built on the latest models." },
       ],
     },
     work: {
@@ -251,60 +220,29 @@ export const profile: { en: Profile; ar: Profile } = {
     },
     about: {
       eyebrow: "من نحن",
-      title: "برمجيات تُدير أعمالك، بالعربية والإنجليزية.",
+      title: "نبيع الوقت: الساعات التي تأخذها منك المهام المتكررة.",
       paragraphs: [
-        "تبني داتابيت برمجيات لأتمتة الأعمال وتشغّلها. نصمم المنصات التي تعتمد عليها المؤسسات يوميًا، من إدارة المدارس إلى الإيجارات والتجارة والتوظيف، ونعمل بالعربية والإنجليزية منذ الشاشة الأولى.",
-        "يقع مقرنا في كيغالي، ونخدم عملاء في رواندا وشرق أفريقيا والسودان ودول الخليج. شيفرتنا مفتوحة المصدر برخصة SSPL، ليطّلع العميل على ما يشغّله بالضبط.",
-        "داتابيت شركة حديثة التسجيل. المنتجات المعروضة في هذا الملف من بناء المؤسس وفريق الشركة، وهي تعمل اليوم على الإنترنت.",
+        "داتابيت شركة برمجيات مفتوحة المصدر، عربية أولاً. نبني المنتجات التي تُدير العمليات الواقعية: المدارس والعيادات والمتاجر والمنازل. هوجورتس للمدارس، ومكان للمنازل، وسوق للمتاجر، وشفاء للعيادات.",
+        "كل ذلك ينمو من قاعدة كود واحدة، مكتبة حية من المكوّنات والقوالب والكتل. ما نبنيه لعميل يصبح أساسًا أقوى للعميل التالي، فيبدأ كل مشروع من نقطة أبعد.",
+        "كل سطر من الكود مفتوح، فترى بالضبط ما يُدير عملك. نزيل المهام المتكررة ليستعيد فريقك ساعاته.",
       ],
-      factsTitle: "بيانات الشركة",
-      facts: [
-        { k: "الاسم القانوني", v: "DATABAYT LTD", ltr: true },
-        { k: "تاريخ التسجيل في رواندا", v: "8 نوفمبر 2026" },
-        { k: "الرقم الضريبي / رمز الشركة", v: "157332933", ltr: true },
-        {
-          k: "المقر المسجل",
-          v: "KG 29، أكينتواري، كيباغاباغا، كيميرونكو، غاسابو، كيغالي، رواندا",
-        },
-        { k: "المدير العام", v: "عثمان محمد الأمين عثمان علي" },
-        {
-          k: "الأنشطة المسجلة (ISIC)",
-          v: "6201 البرمجة الحاسوبية · 6202 الاستشارات الحاسوبية · 6311 معالجة البيانات والاستضافة · 8549 التدريب على الحاسوب",
-        },
-        { k: "الموقع الإلكتروني", v: "databayt.org", ltr: true },
-        { k: "البريد الإلكتروني", v: "hi@databayt.org", ltr: true },
+      modelsTitle: "نموذج الأعمال",
+      models: [
+        { title: "لكل مشروع", body: "بناء مخصّص لعملاء يحتاجون أتمتة عملية بعينها، يُسلَّم على أساسنا المشترك ليصدر بسرعة ويبقى قابلًا للصيانة." },
+        { title: "الشركاء", body: "تستعين الفرق بنا لتطوير منتجاتها وتصل إلى مواهب متخصّصة لعمل مركّز، دون تأسيس قسم هندسي خاص بها." },
+        { title: "قاعدة الكود", body: "الذرّات والكتل والقوالب القابلة لإعادة الاستخدام تُنجز معظم العمل، ومن يوسّع هذا الأساس يكسب نصيبًا من القيمة التي يصنعها." },
+        { title: "البرمجيات كخدمة", body: "منتجات جاهزة للنشر (هوجورتس، ومكان، وسوق، وشفاء) لمؤسسات لها الاحتياجات نفسها، يموّلها العملاء الذين يستخدمونها." },
       ],
     },
     services: {
       eyebrow: "الخدمات",
       title: "ما نقدمه لك",
-      intro: "خمس خدمات في فريق واحد. نبني النظام ونشغّله وندرّب فريقك على استخدامه.",
+      intro: "أربع خدمات في فريق واحد. نصمّم، ونبني، ونؤتمت، ونجعلها ذكية.",
       items: [
-        {
-          word: "المنصات",
-          title: "منصات ويب مخصصة وبرمجيات كخدمة",
-          body: "منصات متعددة المستخدمين بأدوار وصلاحيات وتقارير، مصممة وفق طريقة عمل مؤسستك الفعلية.",
-        },
-        {
-          word: "الأتمتة",
-          title: "أتمتة الأعمال والمساعدون الذكيون",
-          body: "نُلغي العمل اليدوي المتكرر، ونضيف مساعدين يجيبون عن الأسئلة ويتولون الطلبات الروتينية.",
-        },
-        {
-          word: "الاستضافة",
-          title: "الاستضافة والتشغيل",
-          body: "نستضيف ما نبنيه ونراقبه ونحتفظ بنسخه الاحتياطية ونحدّثه، ليبقى النظام متاحًا دائمًا. (ISIC 6311)",
-        },
-        {
-          word: "التدريب",
-          title: "تدريب مستخدمي النظام",
-          body: "جلسات عملية وأدلة مكتوبة لكل دور وظيفي، ليُستخدم النظام بكفاءة منذ اليوم الأول. (ISIC 8549)",
-        },
-        {
-          word: "التصميم",
-          title: "التصميم والهوية البصرية",
-          body: "واجهات وهوية ومواد مطبوعة متسقة عبر الويب والهاتف والورق.",
-        },
+        { word: "الويب", title: "تصميم وتطوير الويب", body: "مواقع ومنصات ويب أنيقة وسريعة، بالعربية والإنجليزية، بأدوار ولوحات تحكم وتقارير مبنية حول طريقة عملك." },
+        { word: "الجوال", title: "تطبيقات الجوال", body: "تطبيقات iOS وAndroid تعمل مع منصتك على الويب، بالإشعارات والعمل دون اتصال وعلامتك التجارية في المتاجر." },
+        { word: "الأتمتة", title: "أتمتة الأعمال", body: "نحدّد العمل اليدوي المتكرر (النماذج والموافقات والتقارير والمتابعات) ونحوّله إلى أنظمة تعمل وحدها." },
+        { word: "الذكاء", title: "مساعدون ووكلاء بالذكاء الاصطناعي", body: "مساعدون يجيبون عملاءك وموظفيك، ويقرؤون المستندات، وينجزون الطلبات الروتينية، مبنيّون على أحدث النماذج." },
       ],
     },
     work: {

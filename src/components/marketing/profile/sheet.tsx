@@ -149,7 +149,7 @@ export function CoverSheet({ data, dir, className }: SheetProps) {
   );
 }
 
-/* 2 · Who we are = "The Answer": image + light text with a bold closing line, facts below */
+/* 2 · Who we are = "The Answer": image + light text with a bold closing line, the four business models below */
 export function AboutSheet({ data, dir, className }: SheetProps) {
   const rtl = dir === "rtl";
   const a = data.about;
@@ -163,15 +163,15 @@ export function AboutSheet({ data, dir, className }: SheetProps) {
       </div>
 
       <div className="flex items-stretch gap-[9mm]">
-        <div className="relative w-[52%] shrink-0 overflow-hidden rounded-[6mm] bg-[#00bc6d]">
-          {/* eslint-disable-next-line @next/next/no-img-element -- eager so the PDF never captures a blank image */}
-          <img
-            src="/marketing/site/space.webp"
-            alt="Space, a Databayt product"
-            loading="eager"
-            decoding="sync"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+        <div className="flex w-[52%] shrink-0 flex-col items-center justify-center gap-[6mm] rounded-[6mm] bg-black py-[20mm] text-white">
+          <Hexagon className="size-[34mm] text-white" />
+          <span
+            className="text-[30pt] font-bold leading-none tracking-[-0.04em]"
+            dir="ltr"
+            style={{ fontFamily: bricolage.style.fontFamily }}
+          >
+            Databayt
+          </span>
         </div>
         <div className="flex flex-1 flex-col justify-center gap-[4mm] py-[2mm]">
           {body.map((p) => (
@@ -184,15 +184,17 @@ export function AboutSheet({ data, dir, className }: SheetProps) {
       </div>
 
       <div className="mt-[9mm]">
-        <div className="mb-[2mm] text-[11pt] font-semibold">{a.factsTitle}</div>
-        <dl className="m-0 border-t border-black">
-          {a.facts.map((f) => (
-            <div key={f.k} className="grid grid-cols-[46mm_1fr] gap-[4mm] border-b border-black/15 py-[2.3mm]">
-              <dt className="m-0 text-[8.5pt] font-light leading-[1.5] text-neutral-600">{f.k}</dt>
-              <dd className="m-0 text-[9.5pt] font-medium leading-[1.5]">{f.ltr ? <bdi>{f.v}</bdi> : f.v}</dd>
+        <div className="mb-[3mm] text-[11pt] font-semibold">{a.modelsTitle}</div>
+        <div className="grid grid-cols-2 gap-x-[8mm] border-t border-black">
+          {a.models.map((m, i) => (
+            <div key={m.title} className="flex flex-col gap-[1.5mm] border-b border-black/15 py-[3.5mm]">
+              <span className={cn(DISPLAY, "text-[13pt] font-bold leading-none")}>
+                <span style={{ color: GREEN_TEXT }}>{String(i + 1).padStart(2, "0")}</span> {m.title}
+              </span>
+              <span className="text-[8.5pt] font-light leading-[1.55]">{m.body}</span>
             </div>
           ))}
-        </dl>
+        </div>
       </div>
     </Interior>
   );
@@ -202,18 +204,17 @@ export function AboutSheet({ data, dir, className }: SheetProps) {
 export function ServicesSheet({ data, dir, className }: SheetProps) {
   const rtl = dir === "rtl";
   const s = data.services;
-  const [first, ...rest] = s.items;
-  const tile = (it: (typeof s.items)[number], active: boolean, big?: boolean) => (
+  const tile = (it: (typeof s.items)[number], active: boolean) => (
     <div
       key={it.word}
-      className={cn("flex flex-col justify-between rounded-[7mm] p-[7mm]", big ? "h-[62mm]" : "h-[58mm]")}
+      className="flex h-[92mm] flex-col justify-between rounded-[7mm] p-[7mm]"
       style={{ backgroundColor: active ? GREEN : MINT_SOFT }}
     >
-      <span className={cn(DISPLAY, "font-bold leading-none", big ? "text-[34pt]" : "text-[26pt]", !rtl && "tracking-[-0.04em]")}>
+      <span className={cn(DISPLAY, "text-[30pt] font-bold leading-none", !rtl && "tracking-[-0.04em]")}>
         {it.word}
       </span>
       <div className="flex flex-col gap-[1.5mm]">
-        <div className="text-[10pt] font-semibold leading-[1.35]">{it.title}</div>
+        <div className="text-[10.5pt] font-semibold leading-[1.35]">{it.title}</div>
         <div className="text-[9pt] font-light leading-[1.6]">{it.body}</div>
       </div>
     </div>
@@ -226,8 +227,7 @@ export function ServicesSheet({ data, dir, className }: SheetProps) {
         <p className="m-0 max-w-[140mm] text-[10.5pt] font-light leading-[1.7]">{s.intro}</p>
       </div>
       <div className="grid grid-cols-2 gap-[4mm]">
-        <div className="col-span-2">{tile(first, true, true)}</div>
-        {rest.map((it) => tile(it, false))}
+        {s.items.map((it, i) => tile(it, i === 0 || i === 3))}
       </div>
     </Interior>
   );
