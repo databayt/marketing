@@ -6,7 +6,7 @@
 
 import { cn } from "@/lib/utils";
 import { BRAND, COMPANY, COPY } from "./copy";
-import { type Deal, type Lang, MIN_ANNUAL_SAR, MIN_STUDENTS, TIERS, annualSAR, atMinimum, formatDate, isCustom, liveHours, num, pct, sar, schedule } from "./terms";
+import { type Deal, type Lang, MIN_ANNUAL_SAR, MIN_STUDENTS, TIERS, addMonths, annualSAR, atMinimum, formatDate, isCustom, liveHours, num, pct, sar, schedule } from "./terms";
 
 const FONT = { fontFamily: '"thmanyah sans", var(--font-rubik), system-ui, sans-serif' };
 
@@ -33,7 +33,7 @@ function Page({
       style={FONT}
       className={cn(
         "relative flex h-[297mm] w-[210mm] flex-col overflow-hidden bg-white text-black",
-        dense ? "px-[12mm] pb-[12mm] pt-[9mm] text-[8.8pt] leading-[1.55]" : "px-[13mm] pb-[16mm] pt-[11mm] text-[11pt] leading-[1.9]",
+        dense ? "px-[12mm] pb-[12mm] pt-[9mm] text-[8.6pt] leading-[1.5]" : "px-[13mm] pb-[16mm] pt-[11mm] text-[11pt] leading-[1.9]",
       )}
     >
       {running && (
@@ -103,7 +103,7 @@ function Table({
   dense?: boolean;
 }) {
   return (
-    <table className={cn("w-full table-fixed border-collapse", dense ? "text-[8.6pt] leading-[1.5]" : "text-[10.5pt] leading-[1.75]")}>
+    <table className={cn("w-full table-fixed border-collapse", dense ? "text-[8.4pt] leading-[1.45]" : "text-[10.5pt] leading-[1.75]")}>
       <colgroup>
         {widths.map((w, i) => (
           <col key={i} style={{ width: w }} />
@@ -159,7 +159,9 @@ export function ContractSheet({ deal, lang }: { deal: Deal; lang: Lang }) {
   const school = deal.school || blank;
   const clauses = t.clauses({
     start: formatDate(deal.start, lang),
-    trialEnd: formatDate(pay[0].date, lang),
+    trialEnd: formatDate(addMonths(deal.start, deal.freeMonths), lang),
+    firstDue: formatDate(pay[0].date, lang),
+    lastDue: formatDate(pay[pay.length - 1].date, lang),
     freeMonths: t.months(deal.freeMonths),
     hasFree: deal.freeMonths > 0,
     rate: num(TIERS[0].rate, lang),

@@ -1,9 +1,9 @@
 // Per-student pricing and the schools already on Balqalam. Mirrors kun decision
 // D-20261129-pricing-minimum-quarters (amends D-20261117): 24 SAR per student a year,
 // all-in, no VAT line, with a 6,000 SAR minimum a year that covers the first 250
-// students; each student above 250 adds 24 SAR. Paid in 4 equal instalments of 25%:
-// the first when billing starts (the end of the free period, or signing if there is
-// none), the other three spread evenly up to the end of the school year.
+// students; each student above 250 adds 24 SAR. Paid in 4 equal instalments of 25%,
+// on the last day of four consecutive months: the month billing starts (the end of
+// the free period, or the contract start if there is none) and the three after it.
 
 export interface Tier {
   upTo: number; // students up to here (inclusive) cost `rate` each
@@ -55,11 +55,12 @@ const both = (base: Omit<Deal, "school" | "signatory">, ar: [string, string], en
 
 export const PRESETS: Preset[] = [
   {
-    // Dammam, KSA. No free period: billing starts 2026-11-20, paid in riyals by bank transfer.
+    // Dammam, KSA. No free period: the contract runs 2026-11-01 to the end of the school
+    // year; paid in riyals by bank transfer, 30 Nov, 31 Dec, 31 Jan, 28 Feb.
     id: "alabidae",
     label: { ar: "مدارس الإبداع", en: "Al-Ibda Schools" },
     deal: both(
-      { subdomain: "alabidae", students: 48, start: "2026-11-20", freeMonths: 0, yearEnd: YEAR_END, payIn: "sar-bank", bankAccount: "" },
+      { subdomain: "alabidae", students: 48, start: "2026-11-01", freeMonths: 0, yearEnd: YEAR_END, payIn: "sar-bank", bankAccount: "" },
       ["مدارس الإبداع أونلاين", ""],
       ["Al-Ibda Online Schools", ""],
     ),
@@ -109,19 +110,20 @@ export function annualSAR(deal: Deal): number {
 // Under 250 students the school pays the minimum.
 export const atMinimum = (deal: Deal) => !isCustom(deal) && deal.students <= MIN_STUDENTS;
 
-const DAY = 86_400_000;
-const dayMs = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
-const addDays = (iso: string, days: number) => new Date(dayMs(iso) + days * DAY).toISOString().slice(0, 10);
+// The last day of the month `iso` falls in.
+export const endOfMonth = (iso: string) => {
+  const [y, m] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+};
 
-// Billing starts when the free period ends: the first quarter is due that day, the
-// other three fall evenly across the days up to the end of the school year.
+// Billing starts when the free period ends. The four quarters fall on the last day of
+// that month and of each of the three months after it.
 export function schedule(deal: Deal): Payment[] {
   const first = addMonths(deal.start, deal.freeMonths);
-  const span = Math.max(0, Math.round((dayMs(deal.yearEnd) - dayMs(first)) / DAY));
   const amount = round2(annualSAR(deal) * INSTALMENT_SHARE);
   return Array.from({ length: INSTALMENTS }, (_, i) => ({
     n: i + 1,
-    date: addDays(first, Math.floor((span * i) / (INSTALMENTS - 1))),
+    date: endOfMonth(addMonths(first.slice(0, 8) + "01", i)),
     share: INSTALMENT_SHARE,
     amount,
   }));
