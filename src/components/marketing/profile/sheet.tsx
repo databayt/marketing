@@ -282,70 +282,39 @@ export function WorkSheet({ data, dir, className }: SheetProps) {
   );
 }
 
-/* 5 · How we work = "Trials": a black page, eyebrow, headline, lede, a row of true numbers */
-export function HowSheet({ data, dir, className }: SheetProps) {
+/* 5 · Technology = the Kun desktop app's plugin cards (machine/src/components/plugins/card.tsx):
+   a soft rounded tile, the brand mark on a white square, a bold name and one muted line. */
+export function TechSheet({ data, dir, className }: SheetProps) {
   const rtl = dir === "rtl";
-  const h = data.how;
+  const t = data.tech;
   return (
-    <Interior data={data} dir={dir} n={5} className={className} dark>
-      <Eyebrow rtl={rtl} color={MINT}>
-        {h.eyebrow}
-      </Eyebrow>
-      <h2 className={cn("m-0 mt-[4mm] text-[28pt] font-bold leading-[1.18]", !rtl && "tracking-[-0.04em]")}>{h.title}</h2>
-      <p className="m-0 mt-[4mm] max-w-[140mm] text-[10.5pt] font-light leading-[1.7] text-neutral-300">{h.lede}</p>
-
-      <div className="mt-[10mm] grid grid-cols-5 gap-[3mm] border-t border-white/25 pt-[6mm]">
-        {h.stats.map((s) => (
-          <div key={s.label} className="flex flex-col gap-[2mm]">
-            <span
-              className="text-[30pt] font-bold leading-none tracking-[-0.04em]"
-              style={{ color: MINT, fontFamily: bricolage.style.fontFamily }}
-              dir="ltr"
-            >
-              {s.n}
-            </span>
-            <span className="text-[8pt] font-light leading-[1.45] text-neutral-300">{s.label}</span>
-          </div>
-        ))}
+    <Interior data={data} dir={dir} n={5} className={className}>
+      <div className="mb-[7mm] flex flex-col gap-[3mm]">
+        <Eyebrow rtl={rtl}>{t.eyebrow}</Eyebrow>
+        <h2 className={cn("m-0 text-[22pt] font-bold leading-[1.2]", !rtl && "tracking-[-0.03em]")}>{t.title}</h2>
+        <p className="m-0 max-w-[150mm] text-[10pt] font-light leading-[1.7]">{t.lede}</p>
       </div>
-
-      <div className="mt-[10mm] text-[11pt] font-semibold">{h.stepsTitle}</div>
-      <ol className="m-0 mt-[3mm] list-none border-t border-white/25 p-0">
-        {h.steps.map((s, i) => (
-          <li key={s.title} className="flex items-center gap-[5mm] border-b border-white/15 py-[3mm]">
-            <span
-              className="flex size-[8mm] shrink-0 items-center justify-center rounded-full text-[10pt] font-bold text-black"
-              style={{ backgroundColor: MINT, fontFamily: bricolage.style.fontFamily }}
-              dir="ltr"
-            >
-              {i + 1}
-            </span>
-            <div className="flex flex-col gap-[0.8mm]">
-              <span className="text-[10.5pt] font-semibold leading-[1.4]">{s.title}</span>
-              <span className="text-[9pt] font-light leading-[1.5] text-neutral-300">{s.body}</span>
+      <div className="flex flex-col gap-[6mm]">
+        {t.groups.map((g) => (
+          <section key={g.title} className="flex flex-col gap-[2.5mm]">
+            <h3 className="m-0 text-[9.5pt] font-semibold leading-none">{g.title}</h3>
+            <div className="grid grid-cols-3 gap-[2.5mm]">
+              {g.items.map((it) => (
+                <div key={it.name} className="flex min-w-0 items-start gap-[3mm] rounded-[4mm] bg-[#f4f4f5] p-[3.5mm]">
+                  <span className="flex size-[10mm] shrink-0 items-center justify-center rounded-[2.5mm] bg-white">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- eager so the PDF never captures a blank mark */}
+                    <img src={it.logo} alt="" loading="eager" decoding="sync" className="size-[6.5mm] object-contain" />
+                  </span>
+                  <span className="flex min-w-0 flex-col gap-[0.8mm]">
+                    <span className="text-[9.5pt] font-semibold leading-[1.3]">
+                      <bdi>{it.name}</bdi>
+                    </span>
+                    <span className="text-[7.5pt] font-light leading-[1.45] text-neutral-500">{it.blurb}</span>
+                  </span>
+                </div>
+              ))}
             </div>
-          </li>
-        ))}
-      </ol>
-
-      <div className="mt-auto grid grid-cols-2 gap-[8mm]">
-        {h.principles.map((p) => (
-          <div key={p.title}>
-            <div className="mb-[1.2mm] text-[9.5pt] font-semibold leading-[1.4]">{p.title}</div>
-            <div className="text-[8.5pt] font-light leading-[1.55] text-neutral-300">{p.body}</div>
-          </div>
-        ))}
-      </div>
-      <div className="mt-[6mm] flex flex-wrap items-center gap-[2.5mm]" dir="ltr">
-        <span className="me-[2mm] text-[8.5pt] font-semibold">{h.stackTitle}</span>
-        {h.stack.map((s) => (
-          <span
-            key={s}
-            className="rounded-full border border-white/30 px-[3.5mm] py-[1.6mm] text-[8.5pt] font-medium leading-none"
-            style={{ fontFamily: bricolage.style.fontFamily }}
-          >
-            {s}
-          </span>
+          </section>
         ))}
       </div>
     </Interior>
@@ -419,4 +388,4 @@ export function TeamSheet({ data, dir, className }: SheetProps) {
   );
 }
 
-export const SHEETS = [CoverSheet, AboutSheet, ServicesSheet, WorkSheet, HowSheet, TeamSheet];
+export const SHEETS = [CoverSheet, AboutSheet, ServicesSheet, WorkSheet, TechSheet, TeamSheet];

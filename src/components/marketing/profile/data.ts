@@ -28,16 +28,11 @@ export type Profile = {
     items: { word: string; title: string; body: string }[];
   };
   work: { eyebrow: string; title: string; intro: string; items: WorkItem[]; note: string };
-  how: {
+  tech: {
     eyebrow: string;
     title: string;
     lede: string;
-    stats: { n: string; label: string }[];
-    stepsTitle: string;
-    steps: { title: string; body: string }[];
-    principles: { title: string; body: string }[];
-    stackTitle: string;
-    stack: string[];
+    groups: { title: string; items: { name: string; logo: string; blurb: string }[] }[];
   };
   team: {
     eyebrow: string;
@@ -148,37 +143,50 @@ export const profile: { en: Profile; ar: Profile } = {
       ],
       note: "Built by the founder and the Databayt team.",
     },
-    how: {
-      eyebrow: "How we work",
-      title: "A method you can follow",
-      lede: "Written sign-offs, short steps with demos, and a rehearsed migration. Every number below is a fact about us today.",
-      stats: [
-        { n: "4", label: "registered activities" },
-        { n: "2", label: "languages, Arabic and English" },
-        { n: "6", label: "live products" },
-        { n: "5", label: "delivery steps" },
-        { n: "100%", label: "open source" },
-      ],
-      stepsTitle: "Delivery in five steps",
-      steps: [
-        { title: "Requirements and design", body: "Written sign-off before we build." },
-        { title: "Build in short steps", body: "A demo at the end of every step." },
-        { title: "Data migration", body: "Rehearsed on a test copy first." },
-        { title: "Testing", body: "End-to-end tests and access checks." },
-        { title: "Training and handover", body: "Support continues after go-live." },
-      ],
-      principles: [
+    tech: {
+      eyebrow: "Technology",
+      title: "Built on a modern, open stack",
+      lede: "The same tools the best product teams use, chosen so what we build is fast, secure and easy to maintain long after handover.",
+      groups: [
         {
-          title: "Arabic and English, RTL built in",
-          body: "Every screen, form and printout works right-to-left from the start, not as an afterthought.",
+          title: "Web and frontend",
+          items: [
+            { name: "Next.js", logo: "/profile/logos/nextdotjs.svg", blurb: "The web framework behind every product" },
+            { name: "React", logo: "/profile/logos/react.svg", blurb: "Interfaces that respond instantly" },
+            { name: "TypeScript", logo: "/profile/logos/typescript.svg", blurb: "Typed code that catches errors early" },
+            { name: "Tailwind CSS", logo: "/profile/logos/tailwindcss.svg", blurb: "One design system, right to left and left to right" },
+            { name: "shadcn/ui", logo: "/profile/logos/shadcnui.svg", blurb: "Accessible, open components" },
+            { name: "Node.js", logo: "/profile/logos/nodejs.svg", blurb: "The server runtime" },
+          ],
         },
         {
-          title: "Open source",
-          body: "Clients can see the code. Nothing is hidden behind a black box.",
+          title: "Data, cloud and delivery",
+          items: [
+            { name: "PostgreSQL", logo: "/profile/logos/postgresql.svg", blurb: "The database for every record" },
+            { name: "Prisma", logo: "/profile/logos/prisma.svg", blurb: "Safe, typed access to the data" },
+            { name: "Neon", logo: "/profile/logos/neon.svg", blurb: "Managed Postgres with backups and branches" },
+            { name: "Cloudflare", logo: "/profile/logos/cloudflare.svg", blurb: "Hosting at the edge, close to your users" },
+            { name: "Vercel", logo: "/profile/logos/vercel.svg", blurb: "Preview builds for every change" },
+            { name: "GitHub", logo: "/profile/logos/github.svg", blurb: "Open code, history and reviews" },
+          ],
+        },
+        {
+          title: "Mobile and desktop",
+          items: [
+            { name: "Swift", logo: "/profile/logos/swift.svg", blurb: "Native iOS apps" },
+            { name: "Android", logo: "/profile/logos/android.svg", blurb: "Android apps for phones and tablets" },
+            { name: "Tauri", logo: "/profile/logos/tauri.svg", blurb: "Light desktop apps for Mac and Windows" },
+          ],
+        },
+        {
+          title: "Artificial intelligence",
+          items: [
+            { name: "Claude", logo: "/profile/logos/claude.svg", blurb: "Assistants, agents and the engine that builds with us" },
+            { name: "Gemini", logo: "/profile/logos/gemini.svg", blurb: "Images, video and voice" },
+            { name: "OpenAI", logo: "/profile/logos/openai.svg", blurb: "Language and speech models where they fit best" },
+          ],
         },
       ],
-      stackTitle: "Our stack",
-      stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Cloudflare"],
     },
     team: {
       eyebrow: "Team and contact",
@@ -295,37 +303,50 @@ export const profile: { en: Profile; ar: Profile } = {
       ],
       note: "من بناء المؤسس وفريق داتابيت.",
     },
-    how: {
-      eyebrow: "طريقة عملنا",
-      title: "منهجية واضحة تستطيع متابعتها",
-      lede: "اعتماد كتابي، ومراحل قصيرة بعروض تجريبية، وترحيل بيانات مجرَّب مسبقًا. كل رقم أدناه حقيقة عنا اليوم.",
-      stats: [
-        { n: "4", label: "أنشطة مسجلة" },
-        { n: "2", label: "لغتان: العربية والإنجليزية" },
-        { n: "6", label: "منتجات تعمل" },
-        { n: "5", label: "خطوات للتسليم" },
-        { n: "100%", label: "مفتوح المصدر" },
-      ],
-      stepsTitle: "التسليم في خمس خطوات",
-      steps: [
-        { title: "المتطلبات والتصميم", body: "اعتماد كتابي قبل أن نبدأ البناء." },
-        { title: "البناء على مراحل قصيرة", body: "عرض تجريبي في نهاية كل مرحلة." },
-        { title: "ترحيل البيانات", body: "نجربه أولًا على نسخة اختبارية." },
-        { title: "الاختبار", body: "اختبارات شاملة وفحص للصلاحيات." },
-        { title: "التدريب والتسليم", body: "يستمر الدعم بعد التشغيل." },
-      ],
-      principles: [
+    tech: {
+      eyebrow: "التقنيات",
+      title: "مبنية على تقنيات حديثة ومفتوحة",
+      lede: "الأدوات نفسها التي تستخدمها أفضل فرق المنتجات، اخترناها ليبقى ما نبنيه سريعًا وآمنًا وسهل الصيانة بعد التسليم بوقت طويل.",
+      groups: [
         {
-          title: "العربية والإنجليزية، ودعم الاتجاه من اليمين إلى اليسار",
-          body: "كل شاشة ونموذج ومطبوعة تعمل باتجاه اليمين إلى اليسار منذ البداية، لا كإضافة لاحقة.",
+          title: "الويب والواجهات",
+          items: [
+            { name: "Next.js", logo: "/profile/logos/nextdotjs.svg", blurb: "إطار الويب خلف كل منتجاتنا" },
+            { name: "React", logo: "/profile/logos/react.svg", blurb: "واجهات تستجيب فورًا" },
+            { name: "TypeScript", logo: "/profile/logos/typescript.svg", blurb: "كود مُنمَّط يكشف الأخطاء مبكرًا" },
+            { name: "Tailwind CSS", logo: "/profile/logos/tailwindcss.svg", blurb: "نظام تصميم واحد من اليمين ومن اليسار" },
+            { name: "shadcn/ui", logo: "/profile/logos/shadcnui.svg", blurb: "مكوّنات مفتوحة وسهلة الوصول" },
+            { name: "Node.js", logo: "/profile/logos/nodejs.svg", blurb: "بيئة تشغيل الخادم" },
+          ],
         },
         {
-          title: "مفتوح المصدر",
-          body: "يستطيع العميل الاطلاع على الشيفرة. لا شيء مخفي داخل صندوق مغلق.",
+          title: "البيانات والسحابة والتسليم",
+          items: [
+            { name: "PostgreSQL", logo: "/profile/logos/postgresql.svg", blurb: "قاعدة البيانات لكل سجل" },
+            { name: "Prisma", logo: "/profile/logos/prisma.svg", blurb: "وصول آمن ومُنمَّط إلى البيانات" },
+            { name: "Neon", logo: "/profile/logos/neon.svg", blurb: "Postgres مُدار مع نسخ احتياطية وفروع" },
+            { name: "Cloudflare", logo: "/profile/logos/cloudflare.svg", blurb: "استضافة على الحافة، قريبة من مستخدميك" },
+            { name: "Vercel", logo: "/profile/logos/vercel.svg", blurb: "نسخة معاينة لكل تغيير" },
+            { name: "GitHub", logo: "/profile/logos/github.svg", blurb: "كود مفتوح وسجل ومراجعات" },
+          ],
+        },
+        {
+          title: "الجوال وسطح المكتب",
+          items: [
+            { name: "Swift", logo: "/profile/logos/swift.svg", blurb: "تطبيقات iOS أصلية" },
+            { name: "Android", logo: "/profile/logos/android.svg", blurb: "تطبيقات أندرويد للهواتف والأجهزة اللوحية" },
+            { name: "Tauri", logo: "/profile/logos/tauri.svg", blurb: "تطبيقات خفيفة لسطح المكتب على ماك وويندوز" },
+          ],
+        },
+        {
+          title: "الذكاء الاصطناعي",
+          items: [
+            { name: "Claude", logo: "/profile/logos/claude.svg", blurb: "مساعدون ووكلاء والمحرّك الذي يبني معنا" },
+            { name: "Gemini", logo: "/profile/logos/gemini.svg", blurb: "الصور والفيديو والصوت" },
+            { name: "OpenAI", logo: "/profile/logos/openai.svg", blurb: "نماذج اللغة والكلام حيث تناسب" },
+          ],
         },
       ],
-      stackTitle: "التقنيات",
-      stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Cloudflare"],
     },
     team: {
       eyebrow: "الفريق والتواصل",
