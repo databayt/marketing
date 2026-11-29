@@ -35,7 +35,7 @@ export default function SiteContent({ dictionary, params }: SiteContentProps) {
             ctaText={t.marketing.content.kun.ctaText}
             secondaryCtaText={t.marketing.content.kun.secondaryCtaText}
             href="https://kun.databayt.org"
-            secondaryHref="https://kun.databayt.org/docs"
+            secondaryHref={`https://kun.databayt.org/${params.lang}/download`}
             videoSrc="/marketing/site/story.mp4"
             videoPoster="/marketing/sample-poster.jpg"
           />
