@@ -76,6 +76,7 @@ export default function LogoCloud(_props: LogoCloudProps) {
                             {sponsors.map((sponsor, index) => (
                                 <div key={index} className="flex items-center justify-center">
                                     <OptimizedImage
+                                        plain
                                         src={sponsor.src}
                                         alt={sponsor.name}
                                         width={sponsor.width}

@@ -24,6 +24,8 @@
     "CF_WORKERS": "1",
     "AUTH_URL": "https://www.databayt.org"
   },
+  // The edge HTML cache in cf/worker.js keys on this version id, so each deploy starts fresh.
+  "version_metadata": { "binding": "CF_VERSION" },
   // ISR incremental cache (open-next.config.ts).
   "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "7b4fab07648040a985f2dc848347467a" }],
   // revalidatePath / revalidateTag tag cache (open-next.config.ts).

@@ -26,6 +26,7 @@ export function Sales() {
               className="bg-white hover:bg-white/90 text-black flex items-center gap-2 mx-auto lg:mx-0 cursor-pointer"
             >
               <OptimizedImage
+                plain
                 src="/marketing/site/b.jpg"
                 alt="Gift box icon"
                 width={20}

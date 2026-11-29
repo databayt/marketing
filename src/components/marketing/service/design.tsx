@@ -13,6 +13,7 @@ export default function Design() {
       {/* Heading with Icon */}
       <div className="flex items-center justify-center gap-3 mb-8">
         <OptimizedImage
+          plain
           src="/marketing/site/design.png"
           alt="Design Icon"
           width={32}

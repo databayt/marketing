@@ -13,6 +13,7 @@ export default function Creative() {
       {/* Heading with Icon */}
       <div className="flex items-center justify-center gap-3 mb-8">
         <OptimizedImage
+          plain
           src="/marketing/site/creative.png"
           alt="Creative Icon"
           width={32}

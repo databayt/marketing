@@ -65,6 +65,8 @@ const Product = ({
 
       <div className="pointer-events-none flex flex-1 items-center justify-center py-6">
         <img
+          loading="lazy"
+          decoding="async"
           src={logoSrc}
           alt={imageAlt || `${logo} logo`}
           className={`${iconSize} w-auto object-contain ${isBalqalam ? 'dark:invert' : ''} ${logoClassName || ''}`}

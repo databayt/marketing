@@ -6,36 +6,22 @@ import Image from "next/image";
 
 import { useTranslations } from "@/lib/use-translations";
 
-import {
-  AmericanExpressIcon,
-  ApplePayIcon,
-  BankakIcon,
-  BitcoinIcon,
-  FawryIcon,
-  GooglePayIcon,
-  MadaIcon,
-  MastercardIcon,
-  PaypalIcon,
-  StcpayIcon,
-  TabbyIcon,
-  TamaraIcon,
-  VisaIcon,
-} from "./brand-icons";
-
+// Static files, not inline components: the old brand-icons.tsx embedded PNGs as base64 inside
+// JSX SVGs (931 KB) that shipped in both the HTML and the client bundle.
 const paymentMethods = [
-  { name: "Visa", Icon: VisaIcon },
-  { name: "Mastercard", Icon: MastercardIcon },
-  { name: "Amex", Icon: AmericanExpressIcon },
-  { name: "Apple Pay", Icon: ApplePayIcon },
-  { name: "Google Pay", Icon: GooglePayIcon },
-  { name: "PayPal", Icon: PaypalIcon },
-  { name: "Bitcoin", Icon: BitcoinIcon },
-  { name: "STCPay", Icon: StcpayIcon },
-  { name: "Fawry", Icon: FawryIcon },
-  { name: "Bankak", Icon: BankakIcon },
-  { name: "Mada", Icon: MadaIcon },
-  { name: "Tabby", Icon: TabbyIcon },
-  { name: "Tamara", Icon: TamaraIcon },
+  { name: "Visa", src: "/marketing/payment/visa.svg" },
+  { name: "Mastercard", src: "/marketing/payment/mastercard.svg" },
+  { name: "Amex", src: "/marketing/payment/amex.svg" },
+  { name: "Apple Pay", src: "/marketing/payment/applepay.svg" },
+  { name: "Google Pay", src: "/marketing/payment/googlepay.svg" },
+  { name: "PayPal", src: "/marketing/payment/paypal.svg" },
+  { name: "Bitcoin", src: "/marketing/payment/bitcoin.svg" },
+  { name: "STCPay", src: "/marketing/payment/stcpay.png" },
+  { name: "Fawry", src: "/marketing/payment/fawry.png" },
+  { name: "Bankak", src: "/marketing/payment/bankak.png" },
+  { name: "Mada", src: "/marketing/payment/mada.png" },
+  { name: "Tabby", src: "/marketing/payment/tabby.svg" },
+  { name: "Tamara", src: "/marketing/payment/tamara.svg" },
 ];
 
 export default function SecurePayment() {
@@ -72,12 +58,12 @@ export default function SecurePayment() {
 
           {/* Payment Icons Row */}
           <div className="mt-1 -mb-[12px] -ms-[13px] flex flex-wrap items-center">
-            {paymentMethods.map(({ name, Icon }) => (
+            {paymentMethods.map(({ name, src }) => (
               <div
                 key={name}
                 className="-me-[16px] -mb-[4px] flex h-14 w-20 items-center justify-center overflow-visible"
               >
-                <Icon className="h-full w-full" />
+                <img src={src} alt={name} width={290} height={216} loading="lazy" decoding="async" className="h-full w-full" />
               </div>
             ))}
           </div>

@@ -28,8 +28,8 @@ export function OptimizedVideo({
   controls,
   ...props
 }: OptimizedVideoProps) {
-  // Generate ImageKit video URL with original parameter to bypass transformation limits
-  const videoUrl = `${imagekitConfig.urlEndpoint}${src}?tr=orig-true`;
+  // Plain URL: ImageKit negotiates a much smaller format per UA (no transforms on this account)
+  const videoUrl = `${imagekitConfig.urlEndpoint}${src}`;
 
   // Generate poster URL if needed
   const posterUrl = posterSrc 

@@ -12,6 +12,7 @@ export default function Branding() {
       {/* Heading with Icon */}
       <div className="flex items-center justify-center gap-3 mb-4">
         <OptimizedImage
+          plain
           src="/marketing/site/branding.png"
           alt="Branding Icon"
           width={32}

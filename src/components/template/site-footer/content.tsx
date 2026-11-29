@@ -24,6 +24,7 @@ export default function SiteFooter({
         <section className="bleed-frame-x pt-10 transition-colors flex-1 flex flex-col bg-[oklch(0.145_0_0)] text-[oklch(0.97_0_0)] border-[oklch(0.922_0_0)]">
           <div>
             <OptimizedImage
+              plain
               src="/marketing/site/logo.png"
               alt="footer logo"
               width={32}

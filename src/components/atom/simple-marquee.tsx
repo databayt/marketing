@@ -104,6 +104,7 @@ export const InfiniteMovingCards = ({
           >
             {item.image ? (
               <OptimizedImage
+                plain
                 src={item.image}
                 alt={item.name}
                 width={160}
