@@ -6,8 +6,8 @@ export type WorkItem = {
   sector: string;
   line: string;
   url: string;
-  /** Local image under /public, or null for a clean name tile. */
-  image: string | null;
+  /** The product's own logo, from its repo (public/profile/products/). */
+  logo: string;
 };
 
 export type Profile = {
@@ -94,49 +94,42 @@ export const profile: { en: Profile; ar: Profile } = {
     work: {
       eyebrow: "Work",
       title: "Live builds",
-      intro: "Six products we built and run. Each one is online and can be opened today.",
+      intro: "Five products we built and run. Each one is online and can be opened today.",
       items: [
         {
-          name: "Hogwarts",
+          name: "Balqalam",
           sector: "Education",
           line: "School management for multiple schools on one platform, with an AI assistant. Used by pilot schools.",
           url: "balqalam.com",
-          image: null,
+          logo: "/profile/products/balqalam.png",
         },
         {
           name: "Mkan",
           sector: "Rentals",
           line: "A rentals marketplace for listing, searching and booking homes.",
           url: "mkan.sd",
-          image: null,
-        },
-        {
-          name: "Souq",
-          sector: "E-commerce",
-          line: "A multi-vendor marketplace with vendor dashboards, cart and checkout.",
-          url: "ec.databayt.org",
-          image: null,
-        },
-        {
-          name: "Shifa",
-          sector: "Healthcare",
-          line: "Medical appointment booking for clinics and patients.",
-          url: "hc.databayt.org",
-          image: null,
-        },
-        {
-          name: "Space",
-          sector: "Coworking",
-          line: "A coworking hub: spaces, memberships and bookings in one place.",
-          url: "space.databayt.org",
-          image: "/marketing/site/space.webp",
+          logo: "/profile/products/mkan.svg",
         },
         {
           name: "Seek",
           sector: "Recruitment",
           line: "A recruitment platform where candidates find roles and employers hire.",
           url: "seek.databayt.org",
-          image: "/marketing/site/seek.webp",
+          logo: "/profile/products/seek.svg",
+        },
+        {
+          name: "Space",
+          sector: "Coworking",
+          line: "A coworking hub: spaces, memberships and bookings in one place.",
+          url: "space.databayt.org",
+          logo: "/profile/products/space.svg",
+        },
+        {
+          name: "Souq",
+          sector: "E-commerce",
+          line: "A multi-vendor marketplace with vendor dashboards, cart and checkout.",
+          url: "ec.databayt.org",
+          logo: "/profile/products/souq.png",
         },
       ],
       note: "Built by the founder and the Databayt team.",
@@ -244,49 +237,42 @@ export const profile: { en: Profile; ar: Profile } = {
     work: {
       eyebrow: "أعمالنا",
       title: "منتجات تعمل اليوم",
-      intro: "ستة منتجات بنيناها ونشغّلها. كلٌّ منها متاح على الإنترنت ويمكن فتحه الآن.",
+      intro: "خمسة منتجات بنيناها ونشغّلها. كلٌّ منها متاح على الإنترنت ويمكن فتحه الآن.",
       items: [
         {
-          name: "هوغورتس",
+          name: "بالقلم",
           sector: "التعليم",
           line: "إدارة مدارس متعددة على منصة واحدة، مع مساعد ذكي. تستخدمها مدارس تجريبية.",
           url: "balqalam.com",
-          image: null,
+          logo: "/profile/products/balqalam.png",
         },
         {
           name: "مكان",
           sector: "الإيجارات",
           line: "سوق للإيجارات لعرض المنازل والبحث عنها وحجزها.",
           url: "mkan.sd",
-          image: null,
-        },
-        {
-          name: "سوق",
-          sector: "التجارة الإلكترونية",
-          line: "سوق متعدد البائعين بلوحات تحكم للبائعين وسلة شراء ودفع.",
-          url: "ec.databayt.org",
-          image: null,
-        },
-        {
-          name: "شفاء",
-          sector: "الرعاية الصحية",
-          line: "حجز المواعيد الطبية للعيادات والمرضى.",
-          url: "hc.databayt.org",
-          image: null,
-        },
-        {
-          name: "سبيس",
-          sector: "مساحات العمل المشتركة",
-          line: "مركز للعمل المشترك: المساحات والاشتراكات والحجوزات في مكان واحد.",
-          url: "space.databayt.org",
-          image: "/marketing/site/space.webp",
+          logo: "/profile/products/mkan.svg",
         },
         {
           name: "سيك",
           sector: "التوظيف",
           line: "منصة توظيف يجد فيها المرشحون الوظائف ويستقطب أصحاب العمل الكفاءات.",
           url: "seek.databayt.org",
-          image: "/marketing/site/seek.webp",
+          logo: "/profile/products/seek.svg",
+        },
+        {
+          name: "سبيس",
+          sector: "مساحات العمل المشتركة",
+          line: "مركز للعمل المشترك: المساحات والاشتراكات والحجوزات في مكان واحد.",
+          url: "space.databayt.org",
+          logo: "/profile/products/space.svg",
+        },
+        {
+          name: "سوق",
+          sector: "التجارة الإلكترونية",
+          line: "سوق متعدد البائعين بلوحات تحكم للبائعين وسلة شراء ودفع.",
+          url: "ec.databayt.org",
+          logo: "/profile/products/souq.png",
         },
       ],
       note: "من بناء المؤسس وفريق داتابيت.",
