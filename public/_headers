@@ -23,5 +23,8 @@
 /site/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+/profile/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /sponser/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800

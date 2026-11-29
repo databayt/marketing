@@ -32,6 +32,10 @@
         "title": "Business card",
         "description": "Databayt's business card — print-ready PDF and a contact you can save."
       },
+      "profile": {
+        "title": "Company profile",
+        "description": "Databayt company profile: who we are, services, live products, method and contact."
+      },
       "contract": {
         "title": "Contract",
         "description": "The one-page Balqalam subscription agreement, filled for a school and ready to print."
@@ -569,7 +573,7 @@
         "title": "Say Be, and It Is",
         "description": "The engine of incantations. A code machine that collapses the time between idea and shipped product. Magic begins with a word.",
         "ctaText": "Explore Kun",
-        "secondaryCtaText": "Documentation"
+        "secondaryCtaText": "Install Kun"
       },
       "dreamMachine": {
         "logo": "Dream MACHINE",
