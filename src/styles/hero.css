@@ -165,6 +165,20 @@
   [dir="rtl"] .hero-words {
     font-size: 92px;
   }
+  /* English on a laptop: a smaller, tighter headline with the label close above. */
+  [dir="ltr"] .hero-text {
+    gap: 4px;
+  }
+  [dir="ltr"] .hero-words {
+    font-size: clamp(72px, 6vw, 104px);
+  }
+  [dir="ltr"] .hero-words .hero-word {
+    line-height: 1.15em !important;
+  }
+  /* Keep the highlight bar the same height inside the shorter line box. */
+  [dir="ltr"] .hero-mark {
+    inset: 0.175em -1px 0.155em 1px;
+  }
 }
 
 @media (min-width: 2637px) {
