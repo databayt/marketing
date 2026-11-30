@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { CSSProperties } from "react";
 import { bricolage, figtree, plexArabic } from "./fonts";
+import { Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Hexagon } from "@/components/marketing/card/card-face";
 import { CONTACT, TEAM_PHOTOS, type Profile } from "./data";
@@ -73,9 +74,8 @@ function Interior({
   n,
   className,
   dark,
-  bar,
   children,
-}: SheetProps & { n: number; dark?: boolean; bar?: boolean; children: ReactNode }) {
+}: SheetProps & { n: number; dark?: boolean; children: ReactNode }) {
   return (
     <Frame dir={dir} className={className} dark={dark} bg={dark ? "#000" : undefined}>
       <div className="absolute inset-x-[18mm] bottom-[22mm] top-[18mm] flex flex-col">{children}</div>
@@ -85,21 +85,7 @@ function Interior({
           dark ? "border-white/20 text-neutral-400" : "border-black/10 text-neutral-500",
         )}
       >
-        {bar ? (
-          <span className="flex items-center gap-[2mm]">
-            <Hexagon className="size-[4mm] text-black" />
-            <span
-              className="text-[8.5pt] font-bold tracking-[-0.03em] text-black"
-              dir="ltr"
-              style={{ fontFamily: bricolage.style.fontFamily }}
-            >
-              Databayt
-            </span>
-            <span className="ms-[2mm]">{data.footer}</span>
-          </span>
-        ) : (
-          <span>{data.footer}</span>
-        )}
+        <span>{data.footer}</span>
         <span>
           {data.page} {n}
         </span>
@@ -137,13 +123,17 @@ export function CoverSheet({ data, dir, className }: SheetProps) {
       </div>
 
       <div className="absolute inset-x-[20mm] bottom-[22mm] flex justify-start">
-        <span
-          className="flex h-[12mm] items-center rounded-full bg-black px-[12mm] text-[11pt] font-medium leading-none text-white"
+        <a
+          href={`https://www.${c.url}`}
+          target="_blank"
+          rel="noopener"
+          className="flex h-[12mm] items-center gap-[3mm] rounded-full bg-black px-[10mm] text-[11pt] font-medium leading-none text-white no-underline"
           dir="ltr"
           style={{ fontFamily: figtree.style.fontFamily }}
         >
+          <Globe className="size-[4.5mm]" strokeWidth={1.75} aria-hidden />
           {c.url}
-        </span>
+        </a>
       </div>
     </Frame>
   );
@@ -163,15 +153,8 @@ export function AboutSheet({ data, dir, className }: SheetProps) {
       </div>
 
       <div className="flex items-stretch gap-[9mm]">
-        <div className="flex w-[52%] shrink-0 flex-col items-center justify-center gap-[6mm] rounded-[6mm] bg-black py-[20mm] text-white">
-          <Hexagon className="size-[34mm] text-white" />
-          <span
-            className="text-[30pt] font-bold leading-none tracking-[-0.04em]"
-            dir="ltr"
-            style={{ fontFamily: bricolage.style.fontFamily }}
-          >
-            Databayt
-          </span>
+        <div className="flex size-[62mm] shrink-0 items-center justify-center self-center bg-black text-white">
+          <Hexagon className="size-[26mm] text-white" />
         </div>
         <div className="flex flex-1 flex-col justify-center gap-[4mm] py-[2mm]">
           {body.map((p) => (
@@ -185,12 +168,10 @@ export function AboutSheet({ data, dir, className }: SheetProps) {
 
       <div className="mt-[9mm]">
         <div className="mb-[3mm] text-[11pt] font-semibold">{a.modelsTitle}</div>
-        <div className="grid grid-cols-2 gap-x-[8mm] border-t border-black">
-          {a.models.map((m, i) => (
-            <div key={m.title} className="flex flex-col gap-[1.5mm] border-b border-black/15 py-[3.5mm]">
-              <span className={cn(DISPLAY, "text-[13pt] font-bold leading-none")}>
-                <span style={{ color: GREEN_TEXT }}>{String(i + 1).padStart(2, "0")}</span> {m.title}
-              </span>
+        <div className="grid grid-cols-2 gap-[4mm]">
+          {a.models.map((m) => (
+            <div key={m.title} className="flex flex-col gap-[1.5mm] rounded-[3mm] border border-black/15 p-[4.5mm]">
+              <span className={cn(DISPLAY, "text-[12pt] font-bold leading-none")}>{m.title}</span>
               <span className="text-[8.5pt] font-light leading-[1.55]">{m.body}</span>
             </div>
           ))}
@@ -262,7 +243,6 @@ export function WorkSheet({ data, dir, className }: SheetProps) {
           </div>
         ))}
       </div>
-      <div className="mt-[3mm] text-[8pt] font-light text-neutral-500">{w.note}</div>
     </Interior>
   );
 }
@@ -317,7 +297,7 @@ export function TeamSheet({ data, dir, className }: SheetProps) {
     [t.labels.web, CONTACT.web],
   ];
   return (
-    <Interior data={data} dir={dir} n={6} className={className} bar>
+    <Interior data={data} dir={dir} n={6} className={className}>
       <div className="mb-[7mm] flex flex-col gap-[3mm]">
         <Eyebrow rtl={rtl}>{t.eyebrow}</Eyebrow>
         <h2 className={cn("m-0 text-[22pt] font-bold leading-[1.2]", !rtl && "tracking-[-0.03em]")}>{t.title}</h2>
@@ -337,10 +317,12 @@ export function TeamSheet({ data, dir, className }: SheetProps) {
         <div className={cn(DISPLAY, "mb-[4mm] text-[20pt] font-bold leading-[1.2]", !rtl && "tracking-[-0.03em]")}>
           {t.contactTitle}
         </div>
-        <div className="flex items-stretch justify-between gap-[8mm]">
+        <div className="flex items-stretch gap-[8mm]">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, must print crisp; 48 mm = the contact list's height */}
+          <img src="/profile/qr.svg" alt="QR" loading="eager" decoding="sync" className="size-[48mm] shrink-0" />
           <dl className="m-0 flex flex-1 flex-col">
             {rows.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[34mm_1fr] gap-[3mm] border-b border-black/20 py-[2.3mm]">
+              <div key={k} className="grid grid-cols-[34mm_1fr] gap-[3mm] py-[2.3mm]">
                 <dt className="m-0 text-[8.5pt] font-light">{k}</dt>
                 <dd className="m-0 text-[9.5pt] font-semibold">
                   <bdi>{v}</bdi>
@@ -352,11 +334,6 @@ export function TeamSheet({ data, dir, className }: SheetProps) {
               <dd className="m-0 text-[9.5pt] font-semibold leading-[1.5]">{t.address}</dd>
             </div>
           </dl>
-          <div className="flex w-[36mm] shrink-0 flex-col items-center justify-center gap-[2mm]">
-            {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, must print crisp */}
-            <img src="/profile/qr.svg" alt="QR" loading="eager" decoding="sync" className="size-[34mm]" />
-            <span className="text-center text-[7.5pt] font-light leading-[1.4]">{t.scan}</span>
-          </div>
         </div>
       </div>
     </Interior>

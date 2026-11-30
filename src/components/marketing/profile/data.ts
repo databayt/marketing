@@ -27,7 +27,7 @@ export type Profile = {
     intro: string;
     items: { word: string; title: string; body: string }[];
   };
-  work: { eyebrow: string; title: string; intro: string; items: WorkItem[]; note: string };
+  work: { eyebrow: string; title: string; intro: string; items: WorkItem[] };
   tech: {
     eyebrow: string;
     title: string;
@@ -41,7 +41,6 @@ export type Profile = {
     contactTitle: string;
     labels: { email: string; sales: string; phone: string; address: string; web: string };
     address: string;
-    scan: string;
   };
 };
 
@@ -66,7 +65,7 @@ export const profile: { en: Profile; ar: Profile } = {
     },
     about: {
       eyebrow: "Who we are",
-      title: "We sell time: the hours repetitive work takes from you.",
+      title: "We sell the origin of value: time.",
       paragraphs: [
         "Databayt is an open-source, Arabic-first software company. We build the products that run real operations: schools, clinics, shops and homes. Hogwarts for schools, Mkan for homes, Souq for shops, Shifa for clinics.",
         "Everything grows from one codebase, a living library of components, templates and blocks. What we build for one client becomes a stronger foundation for the next, so each project starts further ahead.",
@@ -85,9 +84,9 @@ export const profile: { en: Profile; ar: Profile } = {
       title: "What we do for you",
       intro: "Four services, one team. We design it, build it, automate it and make it smart.",
       items: [
-        { word: "Web", title: "Web design and development", body: "Websites and web platforms that look sharp and load fast, in Arabic and English, with roles, dashboards and reporting built around how you work." },
-        { word: "Mobile", title: "Mobile apps", body: "iOS and Android apps that work alongside your web platform, with notifications, offline use and your own brand in the stores." },
-        { word: "Automation", title: "Business automation", body: "We find the repeated manual work (forms, approvals, reports, follow-ups) and turn it into systems that run themselves." },
+        { word: "Web", title: "Web design and development", body: "Websites and web platforms that look sharp and load fast, in Arabic and English, with dashboards built around you." },
+        { word: "Mobile", title: "Mobile apps", body: "iOS and Android apps that work alongside your web platform, with notifications, offline use and your brand in the stores." },
+        { word: "Automation", title: "Business automation", body: "We find the repeated manual work (forms, approvals, reports, follow-ups) and turn it into systems that run by themselves." },
         { word: "AI", title: "AI assistants and agents", body: "Assistants that answer your customers and staff, read documents and handle routine requests, built on the latest models." },
       ],
     },
@@ -132,11 +131,10 @@ export const profile: { en: Profile; ar: Profile } = {
           logo: "/profile/products/souq.png",
         },
       ],
-      note: "Built by the founder and the Databayt team.",
     },
     tech: {
       eyebrow: "Technology",
-      title: "Built on a modern, open stack",
+      title: "State-of-the-art technology",
       lede: "The same tools the best product teams use, chosen so what we build is fast, secure and easy to maintain long after handover.",
       groups: [
         {
@@ -192,7 +190,6 @@ export const profile: { en: Profile; ar: Profile } = {
         web: "Website",
       },
       address: "Kibagabaga, Kigali",
-      scan: "Scan to open databayt.org",
     },
   },
 
@@ -209,7 +206,7 @@ export const profile: { en: Profile; ar: Profile } = {
     },
     about: {
       eyebrow: "من نحن",
-      title: "نبيع الوقت: الساعات التي تأخذها منك المهام المتكررة.",
+      title: "نبيع أصل القيمة: الوقت.",
       paragraphs: [
         "داتابيت شركة برمجيات مفتوحة المصدر، عربية أولاً. نبني المنتجات التي تُدير العمليات الواقعية: المدارس والعيادات والمتاجر والمنازل. هوجورتس للمدارس، ومكان للمنازل، وسوق للمتاجر، وشفاء للعيادات.",
         "كل ذلك ينمو من قاعدة كود واحدة، مكتبة حية من المكوّنات والقوالب والكتل. ما نبنيه لعميل يصبح أساسًا أقوى للعميل التالي، فيبدأ كل مشروع من نقطة أبعد.",
@@ -228,10 +225,10 @@ export const profile: { en: Profile; ar: Profile } = {
       title: "ما نقدمه لك",
       intro: "أربع خدمات في فريق واحد. نصمّم، ونبني، ونؤتمت، ونجعلها ذكية.",
       items: [
-        { word: "الويب", title: "تصميم وتطوير الويب", body: "مواقع ومنصات ويب أنيقة وسريعة، بالعربية والإنجليزية، بأدوار ولوحات تحكم وتقارير مبنية حول طريقة عملك." },
-        { word: "الجوال", title: "تطبيقات الجوال", body: "تطبيقات iOS وAndroid تعمل مع منصتك على الويب، بالإشعارات والعمل دون اتصال وعلامتك التجارية في المتاجر." },
-        { word: "الأتمتة", title: "أتمتة الأعمال", body: "نحدّد العمل اليدوي المتكرر (النماذج والموافقات والتقارير والمتابعات) ونحوّله إلى أنظمة تعمل وحدها." },
-        { word: "الذكاء", title: "مساعدون ووكلاء بالذكاء الاصطناعي", body: "مساعدون يجيبون عملاءك وموظفيك، ويقرؤون المستندات، وينجزون الطلبات الروتينية، مبنيّون على أحدث النماذج." },
+        { word: "الويب", title: "تصميم وتطوير الويب", body: "مواقع ومنصات ويب أنيقة وسريعة التحميل، بالعربية والإنجليزية، بأدوار ولوحات تحكم وتقارير مبنية حول طريقة عملك اليومية." },
+        { word: "الجوال", title: "تطبيقات الجوال", body: "تطبيقات iOS وAndroid تعمل جنبًا إلى جنب مع منصتك على الويب، بالإشعارات والعمل دون اتصال وعلامتك التجارية في المتاجر." },
+        { word: "الأتمتة", title: "أتمتة الأعمال", body: "نحدّد العمل اليدوي المتكرر من نماذج وموافقات وتقارير ومتابعات، ونحوّله إلى أنظمة ذكية تعمل وحدها دون تدخّل يومي." },
+        { word: "الذكاء", title: "مساعدون ووكلاء بالذكاء الاصطناعي", body: "مساعدون يجيبون عملاءك وموظفيك على مدار الساعة، ويقرؤون المستندات، وينجزون الطلبات الروتينية، مبنيّون على أحدث النماذج." },
       ],
     },
     work: {
@@ -275,11 +272,10 @@ export const profile: { en: Profile; ar: Profile } = {
           logo: "/profile/products/souq.png",
         },
       ],
-      note: "من بناء المؤسس وفريق داتابيت.",
     },
     tech: {
       eyebrow: "التقنيات",
-      title: "مبنية على تقنيات حديثة ومفتوحة",
+      title: "أحدث التقنيات",
       lede: "الأدوات نفسها التي تستخدمها أفضل فرق المنتجات، اخترناها ليبقى ما نبنيه سريعًا وآمنًا وسهل الصيانة بعد التسليم بوقت طويل.",
       groups: [
         {
@@ -335,7 +331,6 @@ export const profile: { en: Profile; ar: Profile } = {
         web: "الموقع الإلكتروني",
       },
       address: "كيباغاباغا، كيغالي",
-      scan: "امسح الرمز لفتح databayt.org",
     },
   },
 };
