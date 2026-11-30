@@ -47,7 +47,7 @@ export type Profile = {
 export const CONTACT = {
   email: "hi@databayt.org",
   sales: "sales@databayt.org",
-  phone: "+966 55 772 1603",
+  phone: "+250 780 984 777",
   web: "databayt.org",
 };
 
@@ -64,7 +64,7 @@ export const profile: { en: Profile; ar: Profile } = {
       url: "databayt.org",
     },
     about: {
-      eyebrow: "Who we are",
+      eyebrow: "Who",
       title: "We sell the origin of value: time.",
       paragraphs: [
         "Databayt is an open-source, Arabic-first software company. We build the products that run real operations: schools, clinics, shops and homes. Hogwarts for schools, Mkan for homes, Souq for shops, Shifa for clinics.",
@@ -178,7 +178,7 @@ export const profile: { en: Profile; ar: Profile } = {
       ],
     },
     team: {
-      eyebrow: "Team and contact",
+      eyebrow: "Team",
       title: "The team",
       intro: "A team of creatives in technology, business management, design and writing.",
       contactTitle: "Contact",
@@ -205,7 +205,7 @@ export const profile: { en: Profile; ar: Profile } = {
       url: "databayt.org",
     },
     about: {
-      eyebrow: "من نحن",
+      eyebrow: "نحن",
       title: "نبيع أصل القيمة: الوقت.",
       paragraphs: [
         "داتابيت شركة برمجيات مفتوحة المصدر، عربية أولاً. نبني المنتجات التي تُدير العمليات الواقعية: المدارس والعيادات والمتاجر والمنازل. هوجورتس للمدارس، ومكان للمنازل، وسوق للمتاجر، وشفاء للعيادات.",
@@ -319,7 +319,7 @@ export const profile: { en: Profile; ar: Profile } = {
       ],
     },
     team: {
-      eyebrow: "الفريق والتواصل",
+      eyebrow: "الفريق",
       title: "الفريق",
       intro: "فريق من المبدعين في التقنية وإدارة الأعمال والتصميم والكتابة.",
       contactTitle: "تواصل معنا",

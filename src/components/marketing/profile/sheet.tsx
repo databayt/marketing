@@ -15,7 +15,6 @@ type SheetProps = { data: Profile; dir: Dir; className?: string };
 const GREEN = "#00bc6d";
 const GREEN_TEXT = "#008f52"; // darker green for small text; brand green stays on fills and rules
 const MINT = "#9fe5b1";
-const MINT_SOFT = "#afe3b6";
 
 // 210 × 297 mm sheet, sized in mm/pt so the screen preview and the PDF share one markup.
 const sheet =
@@ -56,15 +55,12 @@ function Frame({
 
 function Eyebrow({ children, rtl, color = GREEN_TEXT }: { children: ReactNode; rtl: boolean; color?: string }) {
   return (
-    <div className="flex items-center gap-[3mm]">
-      <span className="h-[0.5mm] w-[10mm]" style={{ backgroundColor: GREEN }} />
-      <span
-        className={cn("text-[8pt] font-semibold leading-none", !rtl && "uppercase tracking-[0.2em]")}
-        style={{ color }}
-      >
-        {children}
-      </span>
-    </div>
+    <span
+      className={cn("text-[8pt] font-semibold leading-none", !rtl && "uppercase tracking-[0.2em]")}
+      style={{ color }}
+    >
+      {children}
+    </span>
   );
 }
 
@@ -185,11 +181,15 @@ export function AboutSheet({ data, dir, className }: SheetProps) {
 export function ServicesSheet({ data, dir, className }: SheetProps) {
   const rtl = dir === "rtl";
   const s = data.services;
-  const tile = (it: (typeof s.items)[number], active: boolean) => (
+  const tile = (it: (typeof s.items)[number], tone: "green" | "dark" | "line") => (
     <div
       key={it.word}
-      className="flex h-[92mm] flex-col justify-between rounded-[7mm] p-[7mm]"
-      style={{ backgroundColor: active ? GREEN : MINT_SOFT }}
+      className={cn(
+        "flex h-[92mm] flex-col justify-between rounded-[7mm] p-[7mm]",
+        tone === "dark" && "bg-black text-white",
+        tone === "line" && "border border-black/20",
+      )}
+      style={{ backgroundColor: tone === "green" ? GREEN : undefined }}
     >
       <span className={cn(DISPLAY, "text-[30pt] font-bold leading-none", !rtl && "tracking-[-0.04em]")}>
         {it.word}
@@ -208,7 +208,7 @@ export function ServicesSheet({ data, dir, className }: SheetProps) {
         <p className="m-0 max-w-[140mm] text-[10.5pt] font-light leading-[1.7]">{s.intro}</p>
       </div>
       <div className="grid grid-cols-2 gap-[4mm]">
-        {s.items.map((it, i) => tile(it, i === 0 || i === 3))}
+        {s.items.map((it, i) => tile(it, i === 1 ? "dark" : i === 2 ? "line" : "green"))}
       </div>
     </Interior>
   );
@@ -290,12 +290,7 @@ export function TechSheet({ data, dir, className }: SheetProps) {
 export function TeamSheet({ data, dir, className }: SheetProps) {
   const rtl = dir === "rtl";
   const t = data.team;
-  const rows: [string, string][] = [
-    [t.labels.email, CONTACT.email],
-    [t.labels.sales, CONTACT.sales],
-    [t.labels.phone, CONTACT.phone],
-    [t.labels.web, CONTACT.web],
-  ];
+  const rows = [CONTACT.email, CONTACT.phone, CONTACT.web, t.address];
   return (
     <Interior data={data} dir={dir} n={6} className={className}>
       <div className="mb-[7mm] flex flex-col gap-[3mm]">
@@ -313,28 +308,16 @@ export function TeamSheet({ data, dir, className }: SheetProps) {
         ))}
       </div>
 
-      <div className="mt-auto rounded-[9mm] p-[8mm]" style={{ backgroundColor: MINT }}>
-        <div className={cn(DISPLAY, "mb-[4mm] text-[20pt] font-bold leading-[1.2]", !rtl && "tracking-[-0.03em]")}>
-          {t.contactTitle}
-        </div>
-        <div className="flex items-stretch gap-[8mm]">
-          {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, must print crisp; 48 mm = the contact list's height */}
-          <img src="/profile/qr.svg" alt="QR" loading="eager" decoding="sync" className="size-[48mm] shrink-0" />
-          <dl className="m-0 flex flex-1 flex-col">
-            {rows.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[34mm_1fr] gap-[3mm] py-[2.3mm]">
-                <dt className="m-0 text-[8.5pt] font-light">{k}</dt>
-                <dd className="m-0 text-[9.5pt] font-semibold">
-                  <bdi>{v}</bdi>
-                </dd>
-              </div>
-            ))}
-            <div className="grid grid-cols-[34mm_1fr] gap-[3mm] py-[2.3mm]">
-              <dt className="m-0 text-[8.5pt] font-light">{t.labels.address}</dt>
-              <dd className="m-0 text-[9.5pt] font-semibold leading-[1.5]">{t.address}</dd>
-            </div>
-          </dl>
-        </div>
+      <div className="mt-auto flex items-center gap-[8mm] rounded-[9mm] p-[8mm]" style={{ backgroundColor: MINT }}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, must print crisp; 35 mm = the contact list's height */}
+        <img src="/profile/qr.svg" alt="QR" loading="eager" decoding="sync" className="size-[35mm] shrink-0" />
+        <ul className="m-0 flex list-none flex-col gap-[3mm] p-0 text-[16pt] font-semibold leading-[1.15]">
+          {rows.map((v) => (
+            <li key={v}>
+              <bdi>{v}</bdi>
+            </li>
+          ))}
+        </ul>
       </div>
     </Interior>
   );
