@@ -318,6 +318,7 @@ export function TeamSheet({ data, dir, className }: SheetProps) {
               <bdi>{v}</bdi>
             </li>
           ))}
+          <li className="mt-[1mm] text-[9pt] text-black/60">{t.legal}</li>
         </ul>
       </div>
     </Interior>

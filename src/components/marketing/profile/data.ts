@@ -43,6 +43,8 @@ export type Profile = {
     contactTitle: string;
     labels: { email: string; sales: string; phone: string; address: string; web: string };
     address: string;
+    /** Official registered name and tax number (RDB certificate, 2026-11-08). */
+    legal: string;
   };
 };
 
@@ -198,6 +200,7 @@ export const profile: { en: Profile; ar: Profile } = {
         web: "Website",
       },
       address: "Kibagabaga, Kigali",
+      legal: "Databayt LTD · TIN 157332933",
     },
   },
 
@@ -345,6 +348,7 @@ export const profile: { en: Profile; ar: Profile } = {
         web: "الموقع الإلكتروني",
       },
       address: "كيباغاباغا، كيغالي",
+      legal: "داتابيت المحدودة (Databayt LTD) · الرقم الضريبي 157332933",
     },
   },
 };
