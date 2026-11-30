@@ -15,6 +15,7 @@ type SheetProps = { data: Profile; dir: Dir; className?: string };
 const GREEN = "#00bc6d";
 const GREEN_TEXT = "#008f52"; // darker green for small text; brand green stays on fills and rules
 const MINT = "#9fe5b1";
+const MINT_SOFT = "#afe3b6";
 
 // 210 × 297 mm sheet, sized in mm/pt so the screen preview and the PDF share one markup.
 const sheet =
@@ -100,7 +101,7 @@ export function CoverSheet({ data, dir, className }: SheetProps) {
     <Frame dir={dir} className={className} bg={GREEN}>
       <div className="absolute inset-x-[20mm] top-[100mm] flex flex-col items-start gap-[8mm] text-start">
         <span className={cn("text-[12pt] font-medium leading-none", !rtl && "uppercase tracking-[0.2em]")}>
-          {c.label} {c.year}
+          {c.label}
         </span>
         <div className="flex flex-col items-start">
           <span className={display}>{c.tagline}</span>
@@ -148,17 +149,17 @@ export function AboutSheet({ data, dir, className }: SheetProps) {
         <h2 className={cn("m-0 text-[20pt] font-light leading-[1.25]", !rtl && "tracking-[-0.03em]")}>{a.title}</h2>
       </div>
 
-      <div className="flex items-stretch gap-[9mm]">
-        <div className="flex size-[62mm] shrink-0 items-center justify-center self-center bg-black text-white">
+      <div className="flex items-start gap-[9mm]">
+        <div className="flex size-[42mm] shrink-0 items-center justify-center bg-black text-white">
           <Hexagon className="size-[26mm] text-white" />
         </div>
-        <div className="flex flex-1 flex-col justify-center gap-[4mm] py-[2mm]">
+        <div className="flex flex-1 flex-col gap-[4mm]">
           {body.map((p) => (
-            <p key={p} className="m-0 text-[10pt] font-light leading-[1.75]">
+            <p key={p} className="m-0 text-[11pt] font-light leading-[1.7]">
               {p}
             </p>
           ))}
-          <p className="m-0 text-[10pt] font-bold leading-[1.75]">{closing}</p>
+          <p className="m-0 text-[11pt] font-bold leading-[1.7]">{closing}</p>
         </div>
       </div>
 
@@ -181,7 +182,7 @@ export function AboutSheet({ data, dir, className }: SheetProps) {
 export function ServicesSheet({ data, dir, className }: SheetProps) {
   const rtl = dir === "rtl";
   const s = data.services;
-  const tile = (it: (typeof s.items)[number], tone: "green" | "dark" | "line") => (
+  const tile = (it: (typeof s.items)[number], tone: "green" | "mint" | "dark" | "line") => (
     <div
       key={it.word}
       className={cn(
@@ -189,7 +190,7 @@ export function ServicesSheet({ data, dir, className }: SheetProps) {
         tone === "dark" && "bg-black text-white",
         tone === "line" && "border border-black/20",
       )}
-      style={{ backgroundColor: tone === "green" ? GREEN : undefined }}
+      style={{ backgroundColor: tone === "green" ? GREEN : tone === "mint" ? MINT_SOFT : undefined }}
     >
       <span className={cn(DISPLAY, "text-[30pt] font-bold leading-none", !rtl && "tracking-[-0.04em]")}>
         {it.word}
@@ -208,7 +209,7 @@ export function ServicesSheet({ data, dir, className }: SheetProps) {
         <p className="m-0 max-w-[140mm] text-[10.5pt] font-light leading-[1.7]">{s.intro}</p>
       </div>
       <div className="grid grid-cols-2 gap-[4mm]">
-        {s.items.map((it, i) => tile(it, i === 1 ? "dark" : i === 2 ? "line" : "green"))}
+        {s.items.map((it, i) => tile(it, i === 1 ? "dark" : i === 2 ? "line" : i === 3 ? "mint" : "green"))}
       </div>
     </Interior>
   );
@@ -225,9 +226,9 @@ export function WorkSheet({ data, dir, className }: SheetProps) {
         <h2 className={cn("m-0 text-[22pt] font-bold leading-[1.2]", !rtl && "tracking-[-0.03em]")}>{w.title}</h2>
         <p className="m-0 max-w-[140mm] text-[10pt] font-light leading-[1.6]">{w.intro}</p>
       </div>
-      <div className="flex flex-1 flex-col border-t border-[#808080]">
+      <div className="flex flex-1 flex-col border-t border-black">
         {w.items.map((it) => (
-          <div key={it.url} className="flex flex-1 items-center gap-[6mm] border-b border-[#808080] py-[2.5mm]">
+          <div key={it.url} className="flex flex-1 items-center gap-[6mm] border-b border-black/15 py-[2.5mm] last:border-b-0">
             <div className="flex min-w-0 flex-1 flex-col gap-[1.4mm]">
               <span className="text-[7.5pt] font-semibold leading-none" style={{ color: GREEN_TEXT }}>
                 {it.sector}
@@ -309,9 +310,9 @@ export function TeamSheet({ data, dir, className }: SheetProps) {
       </div>
 
       <div className="mt-auto flex items-center gap-[8mm] rounded-[9mm] p-[8mm]" style={{ backgroundColor: MINT }}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, must print crisp; 35 mm = the contact list's height */}
-        <img src="/profile/qr.svg" alt="QR" loading="eager" decoding="sync" className="size-[35mm] shrink-0" />
-        <ul className="m-0 flex list-none flex-col gap-[3mm] p-0 text-[16pt] font-semibold leading-[1.15]">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, must print crisp; a touch taller than the contact list */}
+        <img src="/profile/qr.svg" alt="QR" loading="eager" decoding="sync" className="size-[40mm] shrink-0" />
+        <ul className="m-0 flex list-none flex-col gap-[3mm] p-0 text-[16pt] font-normal leading-[1.15]">
           {rows.map((v) => (
             <li key={v}>
               <bdi>{v}</bdi>

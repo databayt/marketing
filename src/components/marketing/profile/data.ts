@@ -69,9 +69,10 @@ export const profile: { en: Profile; ar: Profile } = {
       eyebrow: "Who",
       title: "We sell the origin of value: time.",
       paragraphs: [
-        "Databayt is an open-source, Arabic-first software company. We build the products that run real operations: schools, clinics, shops and homes. Hogwarts for schools, Mkan for homes, Souq for shops, Shifa for clinics.",
-        "Everything grows from one codebase, a living library of components, templates and blocks. What we build for one client becomes a stronger foundation for the next, so each project starts further ahead.",
-        "Every line of code is open, so you can see exactly what runs your business. We remove the repetitive work so your people get their hours back.",
+        "Databayt is a software house. We build the systems that run real operations (schools, homes, shops and clinics) in Arabic and English from day one.",
+        "Behind every project stands the Databayt organisation on GitHub: one codebase of ready components, templates and blocks, our own shadcn and Radix libraries, and live products we adapt for you. What we build for one client strengthens the next.",
+        "Our engine, Kun, runs on Claude. Agents, workflows and a shared vocabulary of keywords carry work from idea to production, and our CRM ties sales and support into the same loop.",
+        "You get the output of a full product team, delivered faster and kept running after launch.",
       ],
       modelsTitle: "Business model",
       models: [
@@ -110,7 +111,7 @@ export const profile: { en: Profile; ar: Profile } = {
           sector: "Rentals",
           line: "A rentals marketplace for listing, searching and booking homes.",
           url: "mkan.sd",
-          logo: "/profile/products/mkan.svg",
+          logo: "/profile/products/mkan-rose.svg",
           h: 17,
         },
         {
@@ -215,9 +216,10 @@ export const profile: { en: Profile; ar: Profile } = {
       eyebrow: "نحن",
       title: "نبيع أصل القيمة: الوقت.",
       paragraphs: [
-        "داتابيت شركة برمجيات مفتوحة المصدر، عربية أولاً. نبني المنتجات التي تُدير العمليات الواقعية: المدارس والعيادات والمتاجر والمنازل. هوجورتس للمدارس، ومكان للمنازل، وسوق للمتاجر، وشفاء للعيادات.",
-        "كل ذلك ينمو من قاعدة كود واحدة، مكتبة حية من المكوّنات والقوالب والكتل. ما نبنيه لعميل يصبح أساسًا أقوى للعميل التالي، فيبدأ كل مشروع من نقطة أبعد.",
-        "كل سطر من الكود مفتوح، فترى بالضبط ما يُدير عملك. نزيل المهام المتكررة ليستعيد فريقك ساعاته.",
+        "داتابيت بيت برمجيات. نبني الأنظمة التي تُدير العمليات الواقعية (المدارس والمنازل والمتاجر والعيادات) بالعربية والإنجليزية من اليوم الأول.",
+        "خلف كل مشروع تقف منظمة داتابيت على GitHub: قاعدة كود واحدة من المكوّنات والقوالب والكتل الجاهزة، ومكتباتنا الخاصة من shadcn وRadix، ومنتجات حية نكيّفها لك. ما نبنيه لعميل يقوّي ما نبنيه للعميل التالي.",
+        "محرّكنا «كن» يعمل على Claude: وكلاء وسير عمل ومفردات مشتركة من الكلمات المفتاحية تنقل العمل من الفكرة إلى الإنتاج، ونظام إدارة العملاء يربط المبيعات والدعم في الحلقة نفسها.",
+        "تحصل على إنتاج فريق منتجات كامل، يُسلَّم أسرع ويبقى يعمل بعد الإطلاق.",
       ],
       modelsTitle: "نموذج الأعمال",
       models: [
@@ -256,7 +258,7 @@ export const profile: { en: Profile; ar: Profile } = {
           sector: "الإيجارات",
           line: "سوق للإيجارات لعرض المنازل والبحث عنها وحجزها.",
           url: "mkan.sd",
-          logo: "/profile/products/mkan.svg",
+          logo: "/profile/products/mkan-rose.svg",
           h: 17,
         },
         {
