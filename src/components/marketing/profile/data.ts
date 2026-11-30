@@ -8,6 +8,8 @@ export type WorkItem = {
   url: string;
   /** The product's own logo, from its repo (public/profile/products/). */
   logo: string;
+  /** Logo height in mm, tuned per mark so every logo reads at the same visual size. */
+  h: number;
 };
 
 export type Profile = {
@@ -96,11 +98,12 @@ export const profile: { en: Profile; ar: Profile } = {
       intro: "Five products we built and run. Each one is online and can be opened today.",
       items: [
         {
-          name: "Balqalam",
+          name: "Bilqalam",
           sector: "Education",
           line: "School management for multiple schools on one platform, with an AI assistant. Used by pilot schools.",
           url: "balqalam.com",
           logo: "/profile/products/balqalam.png",
+          h: 20,
         },
         {
           name: "Mkan",
@@ -108,6 +111,7 @@ export const profile: { en: Profile; ar: Profile } = {
           line: "A rentals marketplace for listing, searching and booking homes.",
           url: "mkan.sd",
           logo: "/profile/products/mkan.svg",
+          h: 17,
         },
         {
           name: "Seek",
@@ -115,13 +119,15 @@ export const profile: { en: Profile; ar: Profile } = {
           line: "A recruitment platform where candidates find roles and employers hire.",
           url: "seek.databayt.org",
           logo: "/profile/products/seek.svg",
+          h: 11,
         },
         {
           name: "Space",
           sector: "Coworking",
           line: "A coworking hub: spaces, memberships and bookings in one place.",
-          url: "space.databayt.org",
+          url: "spacehub.sd",
           logo: "/profile/products/space.svg",
+          h: 9,
         },
         {
           name: "Souq",
@@ -129,6 +135,7 @@ export const profile: { en: Profile; ar: Profile } = {
           line: "A multi-vendor marketplace with vendor dashboards, cart and checkout.",
           url: "ec.databayt.org",
           logo: "/profile/products/souq.png",
+          h: 15,
         },
       ],
     },
@@ -242,6 +249,7 @@ export const profile: { en: Profile; ar: Profile } = {
           line: "إدارة مدارس متعددة على منصة واحدة، مع مساعد ذكي. تستخدمها مدارس تجريبية.",
           url: "balqalam.com",
           logo: "/profile/products/balqalam.png",
+          h: 20,
         },
         {
           name: "مكان",
@@ -249,6 +257,7 @@ export const profile: { en: Profile; ar: Profile } = {
           line: "سوق للإيجارات لعرض المنازل والبحث عنها وحجزها.",
           url: "mkan.sd",
           logo: "/profile/products/mkan.svg",
+          h: 17,
         },
         {
           name: "سيك",
@@ -256,13 +265,15 @@ export const profile: { en: Profile; ar: Profile } = {
           line: "منصة توظيف يجد فيها المرشحون الوظائف ويستقطب أصحاب العمل الكفاءات.",
           url: "seek.databayt.org",
           logo: "/profile/products/seek.svg",
+          h: 11,
         },
         {
           name: "سبيس",
           sector: "مساحات العمل المشتركة",
           line: "مركز للعمل المشترك: المساحات والاشتراكات والحجوزات في مكان واحد.",
-          url: "space.databayt.org",
+          url: "spacehub.sd",
           logo: "/profile/products/space.svg",
+          h: 9,
         },
         {
           name: "سوق",
@@ -270,6 +281,7 @@ export const profile: { en: Profile; ar: Profile } = {
           line: "سوق متعدد البائعين بلوحات تحكم للبائعين وسلة شراء ودفع.",
           url: "ec.databayt.org",
           logo: "/profile/products/souq.png",
+          h: 15,
         },
       ],
     },

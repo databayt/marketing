@@ -236,9 +236,9 @@ export function WorkSheet({ data, dir, className }: SheetProps) {
               <span className="text-[8.5pt] font-light leading-[1.5]">{it.line}</span>
               <bdi className="text-[8pt] font-medium leading-none">{it.url}</bdi>
             </div>
-            <div className="flex h-[27mm] w-[44mm] shrink-0 items-center justify-center rounded-[4mm] border border-black/10 bg-white p-[5mm]">
+            <div className="flex h-[27mm] w-[44mm] shrink-0 items-center justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element -- eager so the PDF never captures a blank logo */}
-              <img src={it.logo} alt={it.name} loading="eager" decoding="sync" className="max-h-[16mm] max-w-full object-contain" />
+              <img src={it.logo} alt={it.name} loading="eager" decoding="sync" className="w-auto max-w-[40mm] object-contain" style={{ height: `${it.h}mm` }} />
             </div>
           </div>
         ))}
