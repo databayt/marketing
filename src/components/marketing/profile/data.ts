@@ -44,7 +44,7 @@ export type Profile = {
     labels: { email: string; sales: string; phone: string; address: string; web: string };
     address: string;
     /** Official registered name and tax number (RDB certificate, 2026-11-08). */
-    legal: string;
+    legal: [string, string];
   };
 };
 
@@ -72,9 +72,9 @@ export const profile: { en: Profile; ar: Profile } = {
       title: "We sell the origin of value: time.",
       paragraphs: [
         "Databayt is a software house. We build the systems that run real operations (schools, homes, shops and clinics) in Arabic and English from day one.",
-        "Behind every project stands the Databayt organisation on GitHub: one codebase of ready components, templates and blocks, our own shadcn and Radix libraries, and live products we adapt for you. What we build for one client strengthens the next.",
+        "Behind every project stands the Databayt organisation on GitHub: one codebase of ready components, templates and blocks, plus our own shadcn and Radix libraries, so every new build starts from proven, tested parts instead of a blank page.",
         "Our engine, Kun, runs on Claude. Agents, workflows and a shared vocabulary of keywords carry work from idea to production, and our CRM ties sales and support into the same loop.",
-        "You get the output of a full product team, delivered faster and kept running after launch.",
+        "You get the output of a full product team, delivered faster, priced fairly and kept running long after launch, so your people get their hours back.",
       ],
       modelsTitle: "Business model",
       models: [
@@ -200,7 +200,7 @@ export const profile: { en: Profile; ar: Profile } = {
         web: "Website",
       },
       address: "Kibagabaga, Kigali",
-      legal: "Databayt LTD · TIN 157332933",
+      legal: ["Databayt LTD", "TIN 157332933"],
     },
   },
 
@@ -220,9 +220,9 @@ export const profile: { en: Profile; ar: Profile } = {
       title: "نبيع أصل القيمة: الوقت.",
       paragraphs: [
         "داتابيت بيت برمجيات. نبني الأنظمة التي تُدير العمليات الواقعية (المدارس والمنازل والمتاجر والعيادات) بالعربية والإنجليزية من اليوم الأول.",
-        "خلف كل مشروع تقف منظمة داتابيت على GitHub: قاعدة كود واحدة من المكوّنات والقوالب والكتل الجاهزة، ومكتباتنا الخاصة من shadcn وRadix، ومنتجات حية نكيّفها لك. ما نبنيه لعميل يقوّي ما نبنيه للعميل التالي.",
+        "خلف كل مشروع تقف منظمة داتابيت على GitHub: قاعدة كود واحدة من المكوّنات والقوالب والكتل الجاهزة، ومكتباتنا الخاصة من shadcn وRadix، فيبدأ كل بناء جديد من أجزاء مجرّبة ومختبرة لا من صفحة بيضاء.",
         "محرّكنا «كن» يعمل على Claude: وكلاء وسير عمل ومفردات مشتركة من الكلمات المفتاحية تنقل العمل من الفكرة إلى الإنتاج، ونظام إدارة العملاء يربط المبيعات والدعم في الحلقة نفسها.",
-        "تحصل على إنتاج فريق منتجات كامل، يُسلَّم أسرع ويبقى يعمل بعد الإطلاق.",
+        "تحصل على إنتاج فريق منتجات كامل، يُسلَّم أسرع وبسعر عادل ويبقى يعمل بعد الإطلاق بوقت طويل، ليستعيد فريقك ساعاته.",
       ],
       modelsTitle: "نموذج الأعمال",
       models: [
@@ -348,7 +348,7 @@ export const profile: { en: Profile; ar: Profile } = {
         web: "الموقع الإلكتروني",
       },
       address: "كيباغاباغا، كيغالي",
-      legal: "داتابيت المحدودة (Databayt LTD) · الرقم الضريبي 157332933",
+      legal: ["Databayt LTD", "الرقم الضريبي 157332933"],
     },
   },
 };

@@ -163,11 +163,11 @@ export function AboutSheet({ data, dir, className }: SheetProps) {
         </div>
       </div>
 
-      <div className="mt-[9mm]">
-        <div className="mb-[3mm] text-[11pt] font-semibold">{a.modelsTitle}</div>
+      <div className="mt-[14mm]">
+        <div className="mb-[4mm] text-[11pt] font-semibold">{a.modelsTitle}</div>
         <div className="grid grid-cols-2 gap-[4mm]">
           {a.models.map((m) => (
-            <div key={m.title} className="flex flex-col gap-[1.5mm] rounded-[3mm] border border-black/15 p-[4.5mm]">
+            <div key={m.title} className="flex flex-col gap-[1.5mm] rounded-[3mm] border border-black/15 px-[4.5mm] py-[6.5mm]">
               <span className={cn(DISPLAY, "text-[12pt] font-bold leading-none")}>{m.title}</span>
               <span className="text-[8.5pt] font-light leading-[1.55]">{m.body}</span>
             </div>
@@ -309,17 +309,16 @@ export function TeamSheet({ data, dir, className }: SheetProps) {
         ))}
       </div>
 
-      <div className="mt-auto flex items-center gap-[8mm] rounded-[9mm] p-[8mm]" style={{ backgroundColor: MINT }}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, must print crisp; a touch taller than the contact list */}
-        <img src="/profile/qr.svg" alt="QR" loading="eager" decoding="sync" className="size-[40mm] shrink-0" />
-        <ul className="m-0 flex list-none flex-col gap-[3mm] p-0 text-[16pt] font-normal leading-[1.15]">
-          {rows.map((v) => (
+      <div className="mt-auto flex items-center justify-between gap-[8mm] rounded-[9mm] px-[12mm] py-[10mm]" style={{ backgroundColor: MINT }}>
+        <ul className="m-0 flex list-none flex-col gap-[2.5mm] p-0 text-[15pt] font-normal leading-[1.15]">
+          {[...t.legal, ...rows].map((v) => (
             <li key={v}>
               <bdi>{v}</bdi>
             </li>
           ))}
-          <li className="mt-[1mm] text-[9pt] text-black/60">{t.legal}</li>
         </ul>
+        {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, must print crisp */}
+        <img src="/profile/qr.svg" alt="QR" loading="eager" decoding="sync" className="size-[52mm] shrink-0" />
       </div>
     </Interior>
   );
