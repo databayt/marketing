@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  compiler: {
+    removeConsole: process.env.NODE_ENV === 'production'
+      ? { exclude: ['error', 'warn'] }
+      : false,
+  },
   images: {
     // The /_next/image optimizer would need Cloudflare Images (paid) on Workers: serve originals.
     ...(CF_WORKERS ? { unoptimized: true } : {}),
