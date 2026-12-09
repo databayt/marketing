@@ -24,9 +24,9 @@ const sheet =
 // Body in Figtree / Plex Arabic; headings and big words in Bricolage (Plex in Arabic).
 const BODY = { ltr: figtree.style.fontFamily, rtl: plexArabic.style.fontFamily };
 const DISPLAY_FONT = { ltr: bricolage.style.fontFamily, rtl: plexArabic.style.fontFamily };
-const DISPLAY = "[font-family:var(--pf-display)]";
+export const DISPLAY = "[font-family:var(--pf-display)]";
 
-function Frame({
+export function Frame({
   dir,
   className,
   children,
@@ -54,7 +54,7 @@ function Frame({
   );
 }
 
-function Eyebrow({ children, rtl, color = GREEN_TEXT }: { children: ReactNode; rtl: boolean; color?: string }) {
+export function Eyebrow({ children, rtl, color = GREEN_TEXT }: { children: ReactNode; rtl: boolean; color?: string }) {
   return (
     <span
       className={cn("text-[8pt] font-semibold leading-none", !rtl && "uppercase tracking-[0.2em]")}

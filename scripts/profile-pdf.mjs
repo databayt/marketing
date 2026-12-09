@@ -1,7 +1,10 @@
 #!/usr/bin/env node
-// Company profile PDFs: renders /{lang}/profile to public/profile/databayt-profile-{lang}.pdf.
+// A4 sheet PDFs: renders /{lang}/<route> to public/<file>-{lang}.pdf, for each target:
+//   profile  → public/profile/databayt-profile-{lang}.pdf  (company profile)
+//   brochure → public/brochure/balqalam-brochure-{lang}.pdf (Bilqalam school brochure)
 // Run (dev server up):
-//   PLAYWRIGHT=<path>/node_modules/playwright-core/index.mjs node scripts/profile-pdf.mjs [baseUrl]
+//   PLAYWRIGHT=<path>/node_modules/playwright-core/index.mjs node scripts/profile-pdf.mjs [baseUrl] [target]
+// target defaults to profile.
 // playwright-core is deliberately not a dependency here: point PLAYWRIGHT at any installed copy
 // (default: 'playwright-core'). CHROME=<executable> overrides the browser; otherwise the newest
 // ~/Library/Caches/ms-playwright Chromium is used. Base URL defaults to http://localhost:3000.
@@ -13,6 +16,12 @@ const { chromium } = await import(process.env.PLAYWRIGHT || 'playwright-core');
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const base = (process.argv[2] || 'http://localhost:3000').replace(/\/$/, '');
+const TARGETS = {
+  profile: { route: 'profile', out: 'profile/databayt-profile' },
+  brochure: { route: 'brochure', out: 'brochure/balqalam-brochure' },
+};
+const target = TARGETS[process.argv[3] || 'profile'];
+if (!target) throw new Error(`unknown target: ${process.argv[3]} (${Object.keys(TARGETS).join(', ')})`);
 
 function findChrome() {
   if (process.env.CHROME) return process.env.CHROME;
@@ -31,12 +40,12 @@ function findChrome() {
   return undefined;
 }
 
-mkdirSync(join(root, 'public/profile'), { recursive: true });
+mkdirSync(dirname(join(root, 'public', target.out)), { recursive: true });
 const browser = await chromium.launch({ executablePath: findChrome() });
 try {
   for (const lang of ['en', 'ar']) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    await page.goto(`${base}/${lang}/profile`, { waitUntil: 'load' });
+    await page.goto(`${base}/${lang}/${target.route}`, { waitUntil: 'load' });
     await page.waitForSelector('[data-slot="profile-print-sheet"] > *', { state: 'attached' });
     await page.evaluate(async () => {
       await document.fonts.ready;
@@ -46,9 +55,9 @@ try {
       );
       if (imgs.some((i) => !i.complete || !i.naturalWidth)) throw new Error('an image failed to load');
     });
-    const path = join(root, `public/profile/databayt-profile-${lang}.pdf`);
+    const path = join(root, 'public', `${target.out}-${lang}.pdf`);
     await page.pdf({ path, format: 'A4', printBackground: true, preferCSSPageSize: true });
-    console.log('profile-pdf:', path);
+    console.log(`${process.argv[3] || 'profile'}-pdf:`, path);
     await page.close();
   }
 } finally {

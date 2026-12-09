@@ -36,6 +36,10 @@
         "title": "Company profile",
         "description": "Databayt company profile: who we are, services, live products, method and contact."
       },
+      "brochure": {
+        "title": "Bilqalam brochure",
+        "description": "Bilqalam school management: what it does, real screens, every module and the price."
+      },
       "contract": {
         "title": "Contract",
         "description": "The one-page Balqalam subscription agreement, filled for a school and ready to print."
