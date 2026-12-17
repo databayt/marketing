@@ -41,17 +41,6 @@ export const getProjects = (locale: Locale = 'en'): ProjectItem[] => {
       category: "company"
     },
     {
-      title: t.marketing.projects.seek.title,
-      description: t.marketing.projects.seek.description,
-      link: "https://seek.databayt.org",
-      image: "site:/marketing/site/seek.webp",
-      imageDark: "site:/marketing/site/seek.webp",
-      imageLight: "site:/marketing/site/seek.webp",
-      date: "2026",
-      author: t.marketing.projects.seek.category,
-      category: "company"
-    },
-    {
       title: t.marketing.projects.law.title,
       description: t.marketing.projects.law.description,
       link: "https://law.databayt.org",

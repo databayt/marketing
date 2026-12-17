@@ -89,17 +89,6 @@ export default function SiteContent({ dictionary, params }: SiteContentProps) {
                   href: "https://balqalam.com",
                 },
                 {
-                  logo: t.marketing.content.seek.logo,
-                  category: t.marketing.content.seek.category,
-                  title: t.marketing.content.seek.title,
-                  description: t.marketing.content.seek.description,
-                  ctaText: t.marketing.content.seek.ctaText,
-                  secondaryCtaText: t.marketing.content.seek.secondaryCtaText,
-                  logoSrc: "/site/seek-logo.svg",
-                  imageAlt: "Seek logo",
-                  href: "https://seek.databayt.org",
-                },
-                {
                   logo: t.marketing.content.sijillee.logo,
                   category: t.marketing.content.sijillee.category,
                   title: t.marketing.content.sijillee.title,
