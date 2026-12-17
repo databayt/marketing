@@ -74,7 +74,7 @@ PY
   node scripts/fetch-thmanyah.mjs >/dev/null
   # pnpm 12 ignores dependency build scripts by default. approve-builds writes a map to
   # pnpm-workspace.yaml — keep it there so the postinstall for prisma/workerd/esbuild runs.
-  printf 'allowBuilds:\n  prisma: true\n  @prisma/engines: true\n  workerd: true\n  esbuild: true\n  @tailwindcss/oxide: true\n  unrs-resolver: true\n' > pnpm-workspace.yaml
+  printf 'allowBuilds:\n  prisma: true\n  "@prisma/engines": true\n  workerd: true\n  esbuild: true\n  "@tailwindcss/oxide": true\n  unrs-resolver: true\n' > pnpm-workspace.yaml
   pnpm install --frozen-lockfile --prefer-offline --silent
 
   echo "==> opennextjs-cloudflare build"
