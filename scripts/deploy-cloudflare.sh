@@ -72,8 +72,9 @@ PY
 
   echo "==> fonts (fetch-only, license) + installing (postinstall: prisma generate for workerd)"
   node scripts/fetch-thmanyah.mjs >/dev/null
-  rm -f .npmrc
-  pnpm approve-builds --all >/dev/null 2>&1 || true
+  # pnpm 12 ignores dependency build scripts by default and `approve-builds` doesn't persist to a
+  # wiped build dir — allow the exact postinstall packages needed for workerd/prisma in this .npmrc.
+  printf 'allowBuilds[]=prisma\nallowBuilds[]=@prisma/engines\nallowBuilds[]=workerd\nallowBuilds[]=esbuild\nallowBuilds[]=@tailwindcss/oxide\nallowBuilds[]=unrs-resolver\n' > .npmrc
   pnpm install --frozen-lockfile --prefer-offline --silent
 
   echo "==> opennextjs-cloudflare build"
