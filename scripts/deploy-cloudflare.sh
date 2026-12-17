@@ -43,6 +43,8 @@ build() {
   cd "$BUILD_DIR"
   load_env
   export CF_WORKERS=1 NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS="--max-old-space-size=${CF_HEAP_MB:-4096}"
+  # AUTH_URL lives in wrangler.jsonc (runtime var), not the Vercel prod env — the build needs it.
+  : "${AUTH_URL:=https://www.databayt.org}"
 
   echo "==> switching the Prisma generator to runtime = \"workerd\" (this copy only)"
   python3 - <<'PY'
