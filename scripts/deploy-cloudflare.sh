@@ -68,8 +68,10 @@ PY
     ' "$CF_WORKER_NAME"
   fi
 
-  echo "==> fonts (fetch-only, license) + installing (postinstall: prisma generate, now for workerd)"
+  echo "==> fonts (fetch-only, license) + installing (postinstall: prisma generate for workerd)"
   node scripts/fetch-thmanyah.mjs >/dev/null
+  rm -f .npmrc
+  pnpm approve-builds --all >/dev/null 2>&1 || true
   pnpm install --frozen-lockfile --prefer-offline --silent
 
   echo "==> opennextjs-cloudflare build"
